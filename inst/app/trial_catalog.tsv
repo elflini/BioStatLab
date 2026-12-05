@@ -1,0 +1,36 @@
+Dataset	Package	Object	Title	Design	Unit	ID	Group	Baseline	Description	Topic	Research	Learning
+ACTG175	speff2trial	ACTG175	ACTG175 HIV Trial	실제 임상시험	환자	pidnum	arms	age wtkg gender race hemo homo drugs karnof oprior prior z30 zprior preanti str2 strat symptom cd40 cd80	HIV 감염 성인의 네 가지 항레트로바이러스 치료 비교.	ACTG175	HIV 항레트로바이러스 치료	기술통계, t-test, ANOVA, 생존분석
+PBC	survival	pbc	Mayo Clinic PBC Trial	실제 임상시험	환자	id	trt	age sex ascites hepato spiders edema bili chol albumin copper alk.phos ast trig platelet protime stage	D-penicillamine과 위약 비교. 기본 무작위배정 312명, 전체 418명 선택 가능.	pbc	원발성 담즙성 담관염 치료	상관분석, 선형·다항회귀, 경쟁위험
+pbcseq	survival	pbcseq	PBC Trial – follow-up	실제 임상시험	반복 방문	id	trt	age sex ascites hepato spiders edema bili chol albumin copper alk.phos ast trig platelet protime stage	PBC 무작위배정 환자의 추적 혈액검사. 방문별 반복 측정이며 원자료 pbc와 일부 기저값이 다름.	pbcseq	PBC 치료 및 추적 혈액검사	반복측정, LMM, GEE, 결측자료
+aml	survival	aml	Acute Myelogenous Leukemia	임상시험 관련 자료	환자		x		급성 골수성 백혈병의 유지 항암치료 비교. 무작위배정 여부는 도움말에서 확인되지 않음.	aml	급성 골수성 백혈병 유지치료	Kaplan–Meier, log-rank 검정
+bladder1	survival	bladder1	Bladder cancer – bladder1	실제 임상시험	재발/관찰 구간	id	treatment	number size	전체 세 치료군의 재발 기록.	bladder	방광암 재발 예방 치료	반복 사건 분석, 치료군 비교
+bladder	survival	bladder	Bladder cancer – bladder	실제 임상시험	평가변수별 관찰	id	rx	number size	위약/thiotepa 두 군, 첫 네 재발의 WLW 자료.	bladder	방광암 재발 예방 치료	WLW 모형, 반복 사건 분석
+bladder2	survival	bladder2	Bladder cancer – bladder2	실제 임상시험	재발/관찰 구간	id	rx	number size	위약/thiotepa 두 군, start–stop 구간 자료.	bladder	방광암 재발 예방 치료	Andersen–Gill, start–stop Cox
+cgd	survival	cgd	Chronic Granulomatous Disease – intervals	실제 임상시험	재발/관찰 구간	id	treat	age sex height weight inherit steroids propylac hos.cat	감마 인터페론 대 위약 시험, 중증 감염의 반복 사건 구간.	cgd	만성 육아종병 감염 예방	반복 사건 분석, frailty 모형
+cgd0	survival	cgd0	Chronic Granulomatous Disease – baseline	실제 임상시험	환자	id	treat	age sex height weight inherit steroids propylac hos.cat	같은 CGD 시험의 환자별 원래 형태, 감염 시점이 여러 열에 저장됨.	cgd0	만성 육아종병 감염 예방	기술통계, 반복 사건 자료 변환
+colon	survival	colon	Colon Cancer Adjuvant Trial	실제 임상시험	평가변수별 관찰	id	rx	sex age obstruct perfor adhere nodes differ extent surg node4	관찰군/levamisole/levamisole+5-FU 비교. 환자별 재발과 사망 두 행. nodes와 node4의 불일치는 원자료 그대로.	colon	대장암 보조 항암치료	생존분석, 다중 평가변수
+diabetic	survival	diabetic	Diabetic Retinopathy – diabetic	실제 임상시험	눈	id	trt	age laser risk type	197명의 양안 비교 시험. 동일 환자의 한 눈은 레이저 치료, 다른 눈은 대조. 두 눈을 독립 환자로 취급하지 않음.	diabetic	당뇨망막병증 레이저 치료	대응자료 분석, 군집 생존분석
+retinopathy	survival	retinopathy	Diabetic Retinopathy – retinopathy	실제 임상시험	눈	id	trt	age laser risk type	197명의 양안 비교 시험. 동일 환자의 한 눈은 레이저 치료, 다른 눈은 대조. 두 눈을 독립 환자로 취급하지 않음.	retinopathy	당뇨망막병증 레이저 치료	군집 Cox, frailty 모형
+gbsg	survival	gbsg	German Breast Cancer Study Group	실제 임상시험	환자	pid	hormon	age meno size grade nodes pgr er	림프절 양성 유방암 시험의 예후변수 완전 관측 하위집단 686명.	gbsg	유방암 호르몬 치료	Cox, 예후모형, 회귀분석
+ovarian	survival	ovarian	Ovarian Cancer Trial	실제 임상시험	환자		rx	age resid.ds ecog.ps	난소암의 두 치료법 무작위 비교.	ovarian	난소암 치료 비교	Kaplan–Meier, Cox, AFT
+veteran	survival	veteran	Veterans Lung Cancer Trial	실제 임상시험	환자		trt	celltype karno diagtime age prior	폐암 표준치료와 시험치료의 무작위 비교.	veteran	폐암 치료 비교	Cox, 비례위험 가정, AFT
+rhDNase	survival	rhDNase	Cystic Fibrosis rhDNase Trial	실제 임상시험	재발/관찰 구간	id	trt	fev inst	낭성섬유증 rhDNase 대 위약 시험. 정맥 항생제 치료 기간을 포함한 반복 악화 자료.	rhDNase	낭성섬유증 악화 예방	반복 사건 분석, 군집 생존분석
+udca	survival	udca	UDCA PBC Trial – udca	실제 임상시험	환자	id	trt	stage bili riskscore	원래 환자별 자료: 여러 임상 사건의 날짜.	udca	PBC의 UDCA 치료	기술통계, 사건 자료 변환
+udca1	survival	udca1	UDCA PBC Trial – udca1	실제 임상시험	환자	id	trt	stage bili riskscore	첫 평가 사건까지의 추적시간과 기저 변수.	udca	PBC의 UDCA 치료	Kaplan–Meier, Cox
+udca2	survival	udca2	UDCA PBC Trial – udca2	실제 임상시험	평가변수별 관찰	id	trt	stage bili riskscore	여러 평가 사건을 각각 별도 행으로 표현한 자료.	udca	PBC의 UDCA 치료	다중 평가변수, 군집 생존분석
+lung	survival	lung	NCCTG Lung Cancer – prognostic data	임상시험 관련 자료	환자			age sex ph.ecog ph.karno pat.karno meal.cal wt.loss	진행성 폐암의 예후 자료. 공개 데이터에 치료군 정보가 없으며 무작위배정 효과 분석용 아님.	lung	진행성 폐암의 예후	Cox, 예후인자 분석
+nwtco	survival	nwtco	National Wilms Tumor Study	임상시험 관련 자료	환자	seqno		age instit histol stage study	윌름스 종양 연구의 조직학적 측정오차 및 예후 분석 자료. 공개 자료에 치료군 정보 없음.	nwtco	윌름스 종양의 예후	생존분석, 측정오차
+myeloid	survival	myeloid	Acute Myeloid Leukemia – simulated	시험 기반 모의자료	환자	id	trt	sex flt3	실제 AML 시험을 바탕으로 시간값을 임의 교란한 모의자료. 실제 환자별 결과 재현에 사용하지 않음.	myeloid	AML 시험 기반 모의자료	다상태 모형, 전이확률
+GBSG2	TH.data	GBSG2	GBSG2 Breast Cancer Trial	실제 임상시험	환자		horTh	age menostat tsize tgrade pnodes progrec estrec	GBSG 임상시험의 686명 자료. survival::gbsg와 동일 연구의 다른 표현이며 별도 시험이 아님.	GBSG2	유방암 호르몬 치료	Cox, 예후인자 분석
+respiratory	geepack	respiratory	Respiratory Treatment Trial – long	실제 임상시험	반복 방문	center id	treat	age sex center baseline	호흡기 질환 환자 111명의 무작위배정 시험, 4회 치료 후 방문. 기관 내 id로 식별.	respiratory	호흡기 질환 치료	반복 이분형 자료, GEE
+respdis	geepack	respdis	Respiratory Disorder – ordinal	실제 임상시험	환자		trt		호흡기 질환의 순서형 반응을 4회 방문별 열로 기록한 무작위배정 자료.	respdis	호흡기 질환 치료	순서형 반응, 반복측정
+epil	MASS	epil	Epilepsy Seizure Trial	실제 임상시험	반복 방문	subject	trt	age base	59명 무작위배정, 2주 단위 발작 횟수 4회. 반복측정/계수 분석.	epil	간질 발작 치료	Poisson·음이항 회귀, GEE
+anorexia	MASS	anorexia	Anorexia Weight Change	임상시험 관련 자료	환자		Treat	Prewt	세 치료군의 치료 전후 체중 비교 자료. 공개 도움말에 무작위배정 여부 명시 없음.	anorexia	신경성 식욕부진 치료	대응 t-test, ANCOVA
+indo_rct	medicaldata	indo_rct	Indomethacin Post-ERCP Trial	실제 임상시험	환자	id	rx	age risk gender site sod pep recpanc	ERCP 후 췌장염 예방을 위한 indomethacin 대 위약의 602명 RCT.	indo_rct	ERCP 후 췌장염 예방	교차표, RR·OR, 로지스틱 회귀
+polyps	medicaldata	polyps	Sulindac Polyp Trial	실제 임상시험	환자	participant_id	treatment	sex age baseline	가족성 선종성 용종증 환자 22명의 sulindac 대 위약 시험. 기저/3개월/12개월 용종 수.	polyps	가족성 선종성 용종증 치료	반복측정, 계수자료 분석
+licorice_gargle	medicaldata	licorice_gargle	Licorice Gargle Trial	실제 임상시험	환자		treat	preOp_gender preOp_asa preOp_calcBMI preOp_age preOp_mallampati preOp_smoking preOp_pain	수술 전 감초 가글 대 설탕물 가글의 무작위 비교. 교육 이용 및 출처 조건 준수.	licorice_gargle	수술 후 인후통 예방	범주형 분석, 로지스틱 회귀
+opt	medicaldata	opt	Obstetrics and Periodontal Therapy Trial	실제 임상시험	환자	PID	Group	Clinic Age Black White Nat.Am Asian Hisp Education Public.Asstce Hypertension Diabetes	치주 치료가 조산에 미치는 효과를 평가한 무작위 시험.	opt	치주 치료와 조산	범주형 분석, 회귀분석
+laryngoscope	medicaldata	laryngoscope	Video vs Standard Laryngoscope Trial	실제 임상시험	환자		Randomization	age gender asa BMI Mallampati	비디오 후두경 대 표준 후두경의 무작위 비교.	laryngoscope	비디오 후두경과 표준 후두경 비교	범주형 분석, 치료군 비교
+supraclavicular	medicaldata	supraclavicular	Supraclavicular Anesthesia Trial	실제 임상시험	환자	subject	group	gender bmi age	혼합 대 순차 투여의 신경차단 마취 무작위 비교.	supraclavicular	쇄골상 신경차단 마취 비교	t-test, 회귀분석
+scurvy	medicaldata	scurvy	James Lind Scurvy – reconstructed	역사적 재구성 자료	환자	study_id	treatment		역사적 괴혈병 치료 비교의 재구성 자료. 현대적 RCT 및 원본 IPD로 해석하지 않음.	scurvy	괴혈병 치료 역사적 비교	기술통계, 소표본 비교
+strep_tb	medicaldata	strep_tb	Streptomycin TB – reconstructed	역사적 재구성 자료	환자	patient_id	arm	gender baseline_condition baseline_temp baseline_esr baseline_cavitation	1948년 결핵 스트렙토마이신 임상시험의 재구성 자료. 원본 IPD가 아님.	strep_tb	결핵 스트렙토마이신 치료	교차표, RR·OR, 치료군 비교

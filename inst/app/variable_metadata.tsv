@@ -1,0 +1,254 @@
+Dataset	Variable	Description	Type	SemanticType	Role	Codes
+supraclavicular	subject	환자 식별번호	id	id	identifier	
+supraclavicular	group	마취제 혼합·순차 투여군	category	binary	treatment	1=Mixture; 2=Sequential
+supraclavicular	gender	성별	category	binary	covariate	0=Female; 1=Male
+supraclavicular	bmi	체질량지수 (kg/m²)	continuous	continuous	covariate	
+supraclavicular	age	연령 (세)	continuous	continuous	covariate	
+supraclavicular	fentanyl	Fentanyl 투여량 (µg)	continuous	continuous	measurement	
+supraclavicular	alfentanil	Alfentanil 투여량 (mg)	continuous	continuous	measurement	
+supraclavicular	midazolam	Midazolam 투여량	continuous	continuous	measurement	
+supraclavicular	onset_sensory	4개 신경 감각차단까지 시간 (분; 실패 시 50분)	continuous	time	outcome	
+supraclavicular	onset_first_sensory	첫 감각차단까지 시간 (분; 실패 시 15분)	continuous	time	outcome	
+supraclavicular	onset_motor	완전 운동차단까지 시간 (분; 실패 시 50분)	continuous	time	outcome	
+supraclavicular	med_duration	4개 신경 감각차단부터 첫 진통제 요청까지 시간 (시간)	continuous	time	outcome	
+supraclavicular	nerve_block_censor	신경차단 실패·검열 지표	category	binary	censor	0=Succeeded; 1=Censored
+supraclavicular	med_censor	진통제 요청까지 시간의 검열 지표 (48시간; 공식 도움말의 코드 설명 확인 필요)	category	binary	censor	1=Censored
+supraclavicular	vps_rest	수술 후 안정 시 최대 언어적 통증 점수 (0–10)	category	ordinal	outcome	0=No pain; 10=Worst pain
+supraclavicular	vps_movement	수술 후 움직임 시 최대 언어적 통증 점수 (0–10)	category	ordinal	outcome	0=No pain; 10=Worst pain
+supraclavicular	opioid_total	총 opioid 사용량 (mg)	continuous	continuous	outcome	
+laryngoscope	age	연령 (세)	continuous	continuous	covariate	
+laryngoscope	BMI	체질량지수 (kg/m²)	continuous	continuous	covariate	
+laryngoscope	gender	성별	category	binary	covariate	0=Female; 1=Male
+laryngoscope	asa	ASA 신체 상태 등급	category	ordinal	covariate	
+laryngoscope	Mallampati	Mallampati 기도 평가 등급 (1–4)	category	ordinal	covariate	
+laryngoscope	Randomization	무작위배정 후두경	category	binary	treatment	0=Standard Macintosh; 1=Video
+laryngoscope	attempt1_time	첫 삽관 시도 시간 (초)	continuous	time	outcome	
+laryngoscope	attempt2_time	두 번째 삽관 시도 시간 (초)	continuous	time	outcome	
+laryngoscope	attempt3_time	세 번째 삽관 시도 시간 (초)	continuous	time	outcome	
+laryngoscope	total_intubation_time	전체 삽관 시간 (초)	continuous	time	outcome	
+laryngoscope	attempt1_S_F	첫 삽관 성공 여부	category	binary	outcome	0=No; 1=Yes
+laryngoscope	attempt2_S_F	두 번째 삽관 성공 여부	category	binary	outcome	0=No; 1=Yes
+laryngoscope	attempt3_S_F	세 번째 삽관 성공 여부	category	binary	outcome	0=No; 1=Yes
+laryngoscope	intubation_overall_S_F	전체 삽관 성공 여부	category	binary	outcome	0=No; 1=Yes
+laryngoscope	bleeding	미량 출혈 여부	category	binary	outcome	0=No; 1=Yes
+laryngoscope	attempt2_assigned_method	두 번째 시도에서 배정 후두경 사용 여부	category	binary	measurement	0=No; 1=Yes
+laryngoscope	attempt3_assigned_method	세 번째 시도에서 배정 후두경 사용 여부	category	binary	measurement	0=No; 1=Yes
+laryngoscope	attempts	삽관 시도 횟수	continuous	count	outcome	
+laryngoscope	failures	삽관 실패 횟수	continuous	count	outcome	
+laryngoscope	ease	삽관 난이도 점수 (0=매우 쉬움, 100=매우 어려움)	continuous	continuous	outcome	
+laryngoscope	sore_throat	수술 후 인후통 중증도	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+laryngoscope	view	성문 시야 이분형 등급 (코딩은 원문 확인)	category	binary	outcome	
+indo_rct	id	환자 식별번호	id	id	identifier	
+indo_rct	site	등록 연구기관	category	nominal	site	
+indo_rct	age	연령 (세)	continuous	continuous	covariate	
+indo_rct	risk	췌장염 위험 점수	continuous	continuous	covariate	
+indo_rct	gender	성별	category	binary	covariate	
+indo_rct	sod	Oddi 괄약근 기능장애	category	binary	covariate	
+indo_rct	pep	ERCP 후 췌장염 과거력	category	binary	covariate	
+indo_rct	recpanc	재발성 췌장염 과거력	category	binary	covariate	
+indo_rct	psphinc	췌관 괄약근 절개술	category	binary	measurement	
+indo_rct	precut	유두 사전 절개	category	binary	measurement	
+indo_rct	difcan	삽관 곤란	category	binary	measurement	
+indo_rct	pneudil	유두 풍선 확장술	category	binary	measurement	
+indo_rct	amp	팽대부 절제술	category	binary	measurement	
+indo_rct	paninj	췌관 조영제 주입	category	binary	measurement	
+indo_rct	acinar	영상상 선방 조영	category	binary	measurement	
+indo_rct	brush	췌관 솔질 검체 채취	category	binary	measurement	
+indo_rct	asa81	아스피린 81 mg 사용	category	binary	measurement	
+indo_rct	asa325	아스피린 325 mg 사용	category	binary	measurement	
+indo_rct	asa	아스피린 사용	category	binary	measurement	
+indo_rct	prophystent	예방적 췌관 스텐트	category	binary	measurement	
+indo_rct	therastent	치료적 췌관 스텐트	category	binary	measurement	
+indo_rct	pdstent	췌관 스텐트 사용	category	binary	measurement	
+indo_rct	sodsom	Oddi 괄약근 내압검사	category	binary	measurement	
+indo_rct	bsphinc	담도 괄약근 절개술	category	binary	measurement	
+indo_rct	bstent	담도 스텐트 삽입	category	binary	measurement	
+indo_rct	chole	총담관 결석	category	binary	measurement	
+indo_rct	pbmal	췌장 또는 담도 악성종양	category	binary	measurement	
+indo_rct	train	수련의 시술 참여	category	binary	measurement	
+indo_rct	status	외래·입원 상태	category	binary	measurement	
+indo_rct	outcome	ERCP 후 췌장염 발생	category	binary	outcome	
+indo_rct	bleed	위장관 출혈 발생	category	binary	outcome	
+indo_rct	type	Oddi 괄약근 기능장애 유형 (0–3)	category	nominal	covariate	
+indo_rct	rx	Indomethacin 또는 위약 배정군	category	binary	treatment	
+licorice_gargle	preOp_calcBMI	수술 전 BMI (kg/m²)	continuous	continuous	covariate	
+licorice_gargle	preOp_age	연령 (세)	continuous	continuous	covariate	
+licorice_gargle	preOp_gender	성별	category	binary	covariate	0=Male; 1=Female
+licorice_gargle	preOp_asa	수술 전 ASA 등급	category	ordinal	covariate	
+licorice_gargle	preOp_mallampati	수술 전 Mallampati 등급	category	ordinal	covariate	
+licorice_gargle	preOp_smoking	흡연 상태	category	nominal	covariate	1=Current; 2=Past; 3=Never
+licorice_gargle	preOp_pain	수술 전 통증 여부	category	binary	covariate	0=No; 1=Yes
+licorice_gargle	treat	가글 치료군	category	binary	treatment	0=Sugar; 1=Licorice
+licorice_gargle	intraOp_surgerySize	수술 규모	category	ordinal	measurement	1=Small; 2=Medium; 3=Large
+licorice_gargle	extubation_cough	발관 직후 기침	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+licorice_gargle	pacu30min_cough	회복실 30분 기침	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+licorice_gargle	pacu90min_cough	회복실 90분 기침	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+licorice_gargle	postOp4hour_cough	수술 후 4시간 기침	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+licorice_gargle	pod1am_cough	수술 다음 날 아침 기침	category	ordinal	outcome	0=None; 1=Mild; 2=Moderate; 3=Severe
+licorice_gargle	pacu30min_throatPain	회복실 30분 안정 시 인후통	category	ordinal	outcome	0=No pain; 10=Worst pain
+licorice_gargle	pacu30min_swallowPain	회복실 30분 삼킴 시 인후통	category	ordinal	outcome	0=No pain; 10=Worst pain
+licorice_gargle	pacu90min_throatPain	회복실 90분 안정 시 인후통	category	ordinal	outcome	0=No pain; 10=Worst pain
+licorice_gargle	postOp4hour_throatPain	수술 후 4시간 안정 시 인후통	category	ordinal	outcome	0=No pain; 10=Worst pain
+licorice_gargle	pod1am_throatPain	수술 다음 날 아침 인후통	category	ordinal	outcome	0=No pain; 10=Worst pain
+polyps	baseline	기저 대장 용종 수	continuous	count	measurement	
+polyps	number3m	3개월 대장 용종 수	continuous	count	measurement	
+polyps	number12m	12개월 대장 용종 수	continuous	count	measurement	
+polyps	treatment	Sulindac 또는 위약 배정군	category	binary	treatment	
+polyps	sex	성별	category	binary	covariate	
+scurvy	dosing_regimen_for_scurvy	치료 용량 및 투여 일정 설명	id	text	description	
+scurvy	gum_rot_d6	6일째 잇몸 병변 중증도	category	ordinal	outcome	
+scurvy	skin_sores_d6	6일째 피부 병변 중증도	category	ordinal	outcome	
+scurvy	weakness_of_the_knees_d6	6일째 무릎 쇠약 중증도	category	ordinal	outcome	
+scurvy	lassitude_d6	6일째 전신 쇠약 중증도	category	ordinal	outcome	
+scurvy	fit_for_duty_d6	6일째 선원 업무 수행 가능 여부	category	binary	outcome	
+scurvy	treatment	괴혈병 치료군	category	nominal	treatment	
+strep_tb	dose_strep_g	Streptomycin 용량 (g)	continuous	continuous	measurement	
+strep_tb	dose_PAS_g	PAS 용량 (g)	continuous	continuous	measurement	
+strep_tb	baseline_condition	기저 전신 상태	category	ordinal	covariate	
+strep_tb	baseline_temp	기저 체온 범주	category	ordinal	covariate	
+strep_tb	baseline_esr	기저 적혈구 침강속도 범주	category	ordinal	covariate	
+strep_tb	strep_resistance	6개월 Streptomycin 내성 등급	category	ordinal	outcome	
+strep_tb	radiologic_6m	6개월 흉부 영상 반응 등급	category	ordinal	outcome	
+strep_tb	rad_num	6개월 흉부 영상 반응 순위 점수 (1–6)	category	ordinal	outcome	
+strep_tb	improved	영상 반응 호전 여부	category	binary	outcome	
+strep_tb	arm	Streptomycin 또는 대조군	category	binary	treatment	
+strep_tb	gender	성별	category	binary	covariate	
+strep_tb	baseline_cavitation	기저 흉부 영상 공동 여부	category	binary	covariate	
+opt	Education	교육 수준	category	ordinal	covariate	
+opt	Black	흑인 자가보고	category	binary	covariate	
+opt	White	백인 자가보고	category	binary	covariate	
+opt	Nat.Am	아메리카 원주민 자가보고	category	binary	covariate	
+opt	Asian	아시아인 자가보고	category	binary	covariate	
+opt	Hisp	히스패닉 자가보고	category	binary	covariate	
+opt	Public.Asstce	분만비 공적 지원 여부	category	binary	covariate	
+opt	Hypertension	기저 고혈압	category	binary	covariate	
+opt	Diabetes	기저 당뇨병	category	binary	covariate	
+opt	Use.Tob	흡연력	category	binary	covariate	
+opt	Use.Alc	음주력	category	binary	covariate	
+opt	Drug.Add	약물 의존력	category	binary	covariate	
+opt	Prev.preg	임신 과거력	category	binary	covariate	
+opt	Live.PTB	조산 생존 출생 과거력	category	binary	covariate	
+opt	Any.stillbirth	사산 과거력	category	binary	covariate	
+opt	Spont.ab	자연유산 과거력	category	binary	covariate	
+opt	Induced.ab	인공유산 과거력	category	binary	covariate	
+opt	Any.live.ptb.sb.sp.ab.in.ab	조산·사산·유산 과거력	category	binary	covariate	
+opt	BL.Diab.Type	기저 당뇨병 유형	category	nominal	covariate	
+opt	BMI	체질량지수	continuous	continuous	covariate	
+opt	BL.Drks.Day	기저 일일 음주량 관련 변수 (단위 미명시)	continuous	continuous	covariate	
+opt	BL.Cig.Day	기저 일일 흡연 개비 수	continuous	count	covariate	
+opt	N.prev.preg	이전 임신 횟수	continuous	count	covariate	
+opt	N.living.kids	생존 자녀 수	continuous	count	covariate	
+ACTG175	days	복합 사건 또는 중도절단까지 시간 (일)	continuous	time	followup	
+ACTG175	cens	복합 사건 관측 여부	category	binary	event	0=Censored; 1=Event
+ACTG175	arms	무작위배정 치료군	category	nominal	treatment	0=ZDV; 1=ZDV + ddI; 2=ZDV + ddC; 3=ddI
+ACTG175	strat	이전 항레트로바이러스 치료 기간 층화	category	ordinal	covariate	
+ACTG175	karnof	Karnofsky 수행 상태 점수 (0–100)	continuous	continuous	covariate	
+PBC	time	추적 종료까지 시간 (일)	continuous	time	followup	
+PBC	status	추적 종료 상태	category	nominal	event	0=Censored; 1=Transplant; 2=Death
+PBC	stage	조직학적 단계	category	ordinal	covariate	
+PBC	edema	부종 상태	category	ordinal	covariate	
+PBC	trt	무작위배정 치료군	category	binary	treatment	1=D-penicillamine; 2=Placebo
+pbcseq	time	추적 종료까지 시간 (일)	continuous	time	followup	
+pbcseq	status	추적 종료 상태	category	nominal	event	0=Censored; 1=Transplant; 2=Death
+pbcseq	stage	조직학적 단계	category	ordinal	covariate	
+pbcseq	edema	부종 상태	category	ordinal	covariate	
+pbcseq	trt	무작위배정 치료군	category	binary	treatment	1=D-penicillamine; 2=Placebo
+pbcseq	day	등록 후 방문일까지 시간 (일)	continuous	time	visit	
+GBSG2	tgrade	종양 등급 (I–III)	category	ordinal	covariate	
+GBSG2	pnodes	양성 림프절 수	continuous	count	covariate	
+GBSG2	time	무재발 생존기간 (일)	continuous	time	followup	
+GBSG2	cens	무재발 생존 사건 상태	category	binary	event	0=Censored; 1=Event
+GBSG2	horTh	호르몬 치료 여부	category	binary	treatment	
+GBSG2	menostat	폐경 상태	category	binary	covariate	
+respdis	y1	방문 1 호흡 상태	category	ordinal	outcome	1=Poor; 2=Good; 3=Excellent
+respdis	y2	방문 2 호흡 상태	category	ordinal	outcome	1=Poor; 2=Good; 3=Excellent
+respdis	y3	방문 3 호흡 상태	category	ordinal	outcome	1=Poor; 2=Good; 3=Excellent
+respdis	y4	방문 4 호흡 상태	category	ordinal	outcome	1=Poor; 2=Good; 3=Excellent
+respdis	trt	치료군	category	binary	treatment	0=Placebo; 1=Active
+respiratory	visit	방문 순서 (1–4)	category	ordinal	visit	
+respiratory	outcome	방문 시 호흡 상태	category	binary	outcome	0=Poor; 1=Good
+respiratory	baseline	기저 호흡 상태	category	binary	covariate	0=Poor; 1=Good
+respiratory	treat	치료 또는 위약 배정군	category	binary	treatment	
+epil	y	2주간 간질 발작 횟수	continuous	count	outcome	
+epil	base	기저 8주간 간질 발작 횟수	continuous	count	covariate	
+epil	period	측정 기간 순서	category	ordinal	visit	
+epil	trt	치료 또는 위약군	category	binary	treatment	
+anorexia	Treat	신경성 식욕부진 치료군	category	nominal	treatment	
+anorexia	Prewt	치료 전 체중 (lb)	continuous	continuous	measurement	
+anorexia	Postwt	치료 후 체중 (lb)	continuous	continuous	measurement	
+aml	time		continuous	time	followup	
+aml	status		category	binary	event	
+aml	x		category	binary	treatment	
+bladder	stop		continuous	time	followup	
+bladder	event		category	binary	event	
+bladder	number		continuous	count	covariate	
+bladder	recur		continuous	count	event_order	
+bladder1	start		continuous	time	interval	
+bladder1	stop		continuous	time	interval	
+bladder1	status		category	nominal	event	
+bladder1	number		continuous	count	covariate	
+bladder1	rtumor		continuous	count	measurement	
+bladder1	enum		continuous	count	event_order	
+bladder2	start		continuous	time	interval	
+bladder2	stop		continuous	time	interval	
+bladder2	event		category	binary	event	
+bladder2	number		continuous	count	covariate	
+bladder2	enum		continuous	count	event_order	
+cgd	tstart		continuous	time	interval	
+cgd	tstop		continuous	time	interval	
+cgd	status		category	binary	event	
+cgd	enum		continuous	count	event_order	
+cgd0	futime		continuous	time	followup	
+cgd0	etime1		continuous	time	event_time	
+cgd0	etime2		continuous	time	event_time	
+cgd0	etime3		continuous	time	event_time	
+cgd0	etime4		continuous	time	event_time	
+cgd0	etime5		continuous	time	event_time	
+cgd0	etime6		continuous	time	event_time	
+cgd0	etime7		continuous	time	event_time	
+colon	time		continuous	time	followup	
+colon	status		category	binary	event	
+colon	nodes		continuous	count	covariate	
+colon	differ		category	ordinal	covariate	
+colon	extent		category	ordinal	covariate	
+colon	etype		category	binary	event_type	
+diabetic	time		continuous	time	followup	
+diabetic	status		category	binary	event	
+retinopathy	futime		continuous	time	followup	
+retinopathy	time		continuous	time	followup	
+retinopathy	status		category	binary	event	
+gbsg	rfstime		continuous	time	followup	
+gbsg	time		continuous	time	followup	
+gbsg	status		category	binary	event	
+gbsg	nodes		continuous	count	covariate	
+gbsg	grade		category	ordinal	covariate	
+ovarian	futime		continuous	time	followup	
+ovarian	fustat		category	binary	event	
+ovarian	ecog.ps		category	ordinal	covariate	
+veteran	time		continuous	time	followup	
+veteran	status		category	binary	event	
+veteran	diagtime		continuous	time	covariate	
+rhDNase	ivstart		continuous	time	event_time	
+rhDNase	ivstop		continuous	time	event_time	
+rhDNase	entry.dt		id	date	date	
+rhDNase	end.dt		id	date	date	
+lung	time		continuous	time	followup	
+lung	status		category	binary	event	
+lung	ph.ecog		category	ordinal	covariate	
+nwtco	edrel		continuous	time	followup	
+nwtco	rel		category	binary	event	
+nwtco	stage		category	ordinal	covariate	
+myeloid	futime		continuous	time	followup	
+myeloid	death		category	binary	event	
+myeloid	txtime		continuous	time	event_time	
+myeloid	crtime		continuous	time	event_time	
+myeloid	rltime		continuous	time	event_time	
+udca	futime		continuous	time	followup	
+udca	status		category	nominal	event	
+udca	stage		category	ordinal	covariate	
+udca1	futime		continuous	time	followup	
+udca1	status		category	nominal	event	
+udca1	stage		category	ordinal	covariate	
+udca2	futime		continuous	time	followup	
+udca2	status		category	nominal	event	
+udca2	stage		category	ordinal	covariate	

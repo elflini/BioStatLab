@@ -1,0 +1,14 @@
+Package: BioStatLab
+Type: Package
+Title: Interactive Biostatistics Learning Laboratory
+Version: 0.7.1
+Authors@R: person("BioStatLab", "Development Team", role = c("aut", "cre"), email = "maintainer@example.org")
+Description: Modular local Shiny applications for teaching biostatistics, with
+    curated public clinical trial datasets, variable dictionaries, descriptive
+    statistics, hypothesis tests, ANOVA, categorical and survival analysis, power, regression and generalized linear models, ANCOVA, longitudinal analysis, multiple imputation and advanced survival models, interactive plots, reproducible R code, and on-demand module loading.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: shiny (>= 1.7.4), bslib (>= 0.5.0), DT, ggplot2,
+    survival, flexsurv, speff2trial, MASS, TH.data, geepack, medicaldata, car, lmtest, afex, emmeans, lme4, lmerTest, mice, cmprsk, zip, stats, utils, tools, grDevices
+NeedsCompilation: no

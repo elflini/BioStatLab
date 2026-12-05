@@ -1,0 +1,121 @@
+:root{--primary:#31475E;--accent:#6BAED6;--accent-dark:#315F80;--accent-soft:#DCEEF9;--hover:#EDF5FA;--paper:#F5F7FA;--card:#FFFFFF;--soft:#EDF1F5;--ink:#253343;--muted:#5E6B78;--border:#D8E0E8;--white:#FFFFFF}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.55;margin:0}
+.container-fluid{padding:0!important}.lab-header{background:var(--card);color:var(--ink);border-bottom:3px solid var(--accent)}.lab-header-inner{max-width:1320px;margin:auto;padding:25px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}.lab-brand{font-size:32px;font-weight:750;letter-spacing:-.7px}.lab-subtitle{font-size:14px;color:var(--muted)}.lab-version{font-size:13px;color:var(--muted);white-space:nowrap}.lab-main{max-width:1320px;margin:auto;padding:0 24px 40px}.lab-main>.tabbable>.nav-tabs{position:sticky;top:0;z-index:100;background:var(--paper);padding:12px 0 8px;border:0;gap:8px;flex-wrap:wrap}.nav-tabs .nav-link{color:var(--ink);font-weight:650;background:#fff;border:1px solid var(--border);border-radius:8px;border-bottom:3px solid transparent;padding:10px 17px}.nav-tabs .nav-link.active,.nav-tabs .nav-link.active:hover{color:white;background:var(--primary);border-color:var(--primary);border-bottom-color:var(--accent)}.nav-tabs .nav-link:hover{background:#EDF5FA}.lab-panel,.lab-hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 25px;margin:0 0 18px;box-shadow:0 1px 2px #25334308;min-width:0}.lab-hero{padding:32px 26px;background:linear-gradient(120deg,var(--card) 55%,#F5F7FA)}.lab-kicker,.lab-step{color:#315F80;letter-spacing:.055em;font-size:12px;font-weight:750;margin-bottom:7px}.lab-hero h1{font-size:40px;font-weight:750;margin:0 0 10px}.lab-panel h2{font-size:23px;font-weight:700;margin:0 0 16px}.lab-home-card h3{font-size:18px;font-weight:650;margin:5px 0 7px}.lab-home-grid,.lab-metrics,.lab-controls{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:10px 0 18px;align-items:start}.lab-home-card{background:#F7F9FC;border:1px solid var(--border);border-radius:9px;padding:17px;height:100%;min-width:0}.lab-status{font-size:12px;color:var(--muted);margin-bottom:5px}.lab-status.ready{color:#315F80;font-weight:700}.lab-home-card p{font-size:14px;margin-bottom:5px}.lab-metric{background:#F1F6FA;border:1px solid #D8E0E8;border-radius:9px;padding:14px;overflow-wrap:anywhere}.lab-metric-label{font-size:13px;color:var(--muted)}.lab-metric-value{font-size:25px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4}.lab-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.lab-controls .shiny-input-container{width:100%!important;max-width:none;min-width:0;margin-bottom:8px}.lab-controls .shiny-html-output{min-width:0}.lab-controls .control-label,.form-label{font-size:14px;font-weight:650}.lab-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lab-controls .lab-actions{align-self:end;margin-bottom:12px}.lab-hint{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}.lab-code{margin-top:18px;border:1px solid var(--border);border-radius:7px;background:#F7F9FC;padding:11px 14px}.lab-code summary{font-size:14px;font-weight:650;cursor:pointer}.lab-code pre{background:white;border:0;padding:12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:340px;overflow:auto}.btn-primary,.btn-default.action-button{background:var(--primary);color:white;border-color:var(--primary)}.btn-outline-secondary{color:var(--ink);background:white}.selectize-dropdown .active,.selectize-input .item.active,.selectize-control.multi .selectize-input>div{background:var(--accent-soft);color:#315F80}.irs--shiny .irs-bar,.irs--shiny .irs-single,.irs--shiny .irs-from,.irs--shiny .irs-to{background:var(--primary);border-color:var(--primary)}.shiny-output-error-validation{font-size:14px;color:#5E6B78;padding:10px}.datatables{margin:12px 0 16px;max-width:100%;font-size:13px}table.dataTable th,table.dataTable td{text-align:center!important;vertical-align:middle;font-variant-numeric:tabular-nums}table.dataTable th:first-child,table.dataTable td:first-child{text-align:left!important}table.dataTable thead th{background:#EDF1F5;border-bottom:1px solid #D8E0E8}table.dataTable tbody tr:hover>*{background:#EDF5FA!important}.shiny-plot-output{max-width:100%}.dataTables_wrapper .dataTables_filter input{max-width:100%}
+@media(max-width:650px){.lab-header-inner{padding:18px 15px}.lab-main{padding:0 10px 24px}.lab-brand{font-size:26px}.lab-subtitle{font-size:12px}.lab-panel,.lab-hero{padding:16px 13px}.lab-panel h2{font-size:19px}.lab-hero h1{font-size:33px}.nav-tabs .nav-link{padding:9px 13px;font-size:14px}.lab-metric-value{font-size:21px}.lab-controls{grid-template-columns:1fr}.lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-home-grid{grid-template-columns:1fr}}
+#execution-detail,#execution-script{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;padding:16px;background:#F7F9FC;color:var(--ink);border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.6}.lab-copy{margin-top:5px}.lab-code .lab-copy{font-size:12px}
+
+/* Descriptive summary: independent checklists with responsive layout. */
+.lab-summary-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 18px}.lab-checkbox-panel{min-width:0;border:1px solid var(--border);border-radius:9px;padding:14px;background:#F7F9FC}.lab-checkbox-panel .shiny-input-container{max-width:100%;margin:12px 0 0}.lab-checkbox-panel .control-label{font-size:14px;font-weight:650;margin-bottom:8px}.lab-checkbox-panel .shiny-options-group{max-height:300px;overflow:auto;overflow-wrap:anywhere;display:grid;gap:5px;padding:4px 8px 4px 2px}.lab-checkbox-panel .checkbox,.lab-checkbox-panel .form-check{margin:0;padding-top:3px;padding-bottom:3px}.lab-checkbox-panel input[type=checkbox]{accent-color:var(--primary)}.lab-summary-heading{font-size:18px;font-weight:650;margin:24px 0 8px}.lab-checkbox-panel .lab-actions{gap:6px}@media(max-width:650px){.lab-summary-selectors{grid-template-columns:1fr}}
+
+/* Responsive multi-plot gallery and Table 1 checklist. */
+.lab-plot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.lab-plot-card{min-width:0;border:1px solid var(--border);border-radius:9px;padding:12px;background:white}.lab-plot-card:only-child{grid-column:1/-1}.lab-plot-card h3{font-size:16px;margin:3px 0 8px}.lab-t1-checklist .shiny-options-group{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-table1 table.dataTable td,.lab-table1 table.dataTable th{white-space:nowrap}
+@media(max-width:850px){.lab-plot-grid,.lab-t1-checklist .shiny-options-group{grid-template-columns:1fr}}
+
+/* Home: searchable catalog, readable text and keyboard-accessible dataset links. */
+.lab-home-catalog{min-width:0;max-width:100%}
+.lab-home-catalog table.dataTable th,.lab-home-catalog table.dataTable td{text-align:left!important;white-space:normal;vertical-align:top;line-height:1.55;padding:10px 12px}
+.lab-home-catalog table.dataTable{min-width:920px}
+.lab-home-catalog table.dataTable td:nth-child(2){white-space:nowrap}
+.lab-home-catalog .lab-dataset-link{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lab-home-catalog .lab-dataset-link:hover,.lab-home-catalog .lab-dataset-link:focus-visible{color:#315F80;background:var(--accent-soft);outline:2px solid var(--primary);outline-offset:2px;border-radius:3px}
+
+/* Inferential learning modules */
+.lab-formula{padding:14px 16px;background:#F1F6FA;border:1px solid var(--border);border-radius:8px;font-family:system-ui,sans-serif;font-size:17px;overflow-wrap:anywhere}.lab-survival-grid{grid-template-columns:1fr}
+
+.lab-result-section{border-top:1px solid var(--border);padding:16px 0}.lab-hypothesis{background:#F1F6FA;border:1px solid var(--border);border-radius:8px;padding:12px 15px;margin:14px 0}.lab-hypothesis h3{font-size:16px;margin:0 0 10px}.lab-hypothesis p{margin:5px 0}.lab-hyp-scroll{overflow-x:auto}.lab-hyp-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 12px}.lab-hyp-table th,.lab-hyp-table td{padding:8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}.lab-hyp-table td:first-child,.lab-hyp-table td:last-child{text-align:left}.lab-hyp-table th{background:#EDF1F5}.lab-hyp-table td:nth-child(2),.lab-hyp-table td:nth-child(3),.lab-hyp-table td:nth-child(4){white-space:nowrap}
+
+/* v0.5.6: Soft Gray + Navy Slate + Sky Accent. */
+.lab-brand{color:var(--primary)}
+.lab-header-inner{padding-top:22px;padding-bottom:22px}
+.lab-main>.tabbable>.nav-tabs,.lab-main>#main_tab{background:var(--paper)}
+.nav-tabs{--bs-nav-tabs-link-active-bg:var(--primary);--bs-nav-tabs-link-active-color:var(--white);--bs-nav-tabs-border-color:var(--border)}
+.nav-tabs .nav-link:not(.active){background:var(--card);border-color:var(--border);border-bottom-color:transparent}
+.nav-tabs .nav-link:not(.active):hover{background:var(--hover);border-color:var(--accent)}
+
+.lab-panel,.lab-hero{box-shadow:0 2px 8px rgba(37,51,67,.035)}
+.lab-metric,.lab-hypothesis,.lab-formula{background:#F1F6FA}
+.btn-primary,.btn-default.action-button{--bs-btn-bg:var(--primary);--bs-btn-border-color:var(--primary);--bs-btn-hover-bg:#26384A;--bs-btn-hover-border-color:#26384A;--bs-btn-active-bg:#1F3043;--bs-btn-active-border-color:#1F3043;color:white;background:var(--primary);border-color:var(--primary)}
+.btn-primary:hover,.btn-default.action-button:hover{background:#26384A;color:white;border-color:#26384A}
+.btn-outline-secondary,.btn-default:not(.action-button){background:var(--card);border-color:var(--border);color:var(--primary)}
+.btn-outline-secondary:hover,.btn-default:not(.action-button):hover{background:var(--hover);color:var(--ink);border-color:var(--accent)}
+a,.lab-home-catalog .lab-dataset-link{color:var(--accent-dark)}
+a:hover{color:#244B6A}
+.form-control,.form-select,.selectize-input,.selectize-dropdown,.dataTables_filter input,.dataTables_length select{background-color:var(--white);color:var(--ink);border-color:var(--border)}
+.form-control:focus,.form-select:focus,.selectize-input.focus{border-color:var(--accent);box-shadow:0 0 0 .2rem rgba(107,174,214,.22)}
+.form-check-input:checked{background-color:var(--primary);border-color:var(--primary)}
+input[type=radio],input[type=checkbox]{accent-color:var(--primary)}
+:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+.irs--shiny .irs-line{background:var(--soft);border-color:var(--border)}
+.irs--shiny .irs-handle{border-color:var(--primary)}
+/* DataTables can paint stripes with an inset shadow, so neutralize that layer. */
+table.dataTable{--bs-table-bg:var(--card);--bs-table-color:var(--ink);--bs-table-striped-bg:#F7F9FC;--bs-table-hover-bg:var(--hover);--dt-row-stripe:107,174,214;--dt-row-hover:107,174,214}
+table.dataTable thead th,table.dataTable thead td{background:var(--soft)!important;color:var(--ink);border-bottom:1px solid var(--border)}
+table.dataTable tbody tr>*{background:var(--card)!important;box-shadow:none!important;border-color:var(--border)}
+table.dataTable tbody tr:nth-child(even)>*{background:#F7F9FC!important}
+table.dataTable tbody tr:hover>*{background:var(--hover)!important}
+table.dataTable tbody tr.selected>*{background:var(--accent-soft)!important;color:var(--ink)!important}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,.dt-container .dt-paging .dt-paging-button.current{background:var(--accent-soft)!important;border:1px solid var(--border)!important;color:var(--ink)!important}
+@media(max-width:650px){.lab-header-inner{padding:18px 15px}.nav-tabs .nav-link{padding:9px 13px}}
+
+/* Soft gray canvas; white content panels. */
+html,body,.lab-main,.lab-main>.tabbable>.nav-tabs{background-color:var(--paper)}
+.lab-hero{background:var(--white);border-left:3px solid var(--accent)}
+.lab-panel,.lab-hero{box-shadow:0 1px 3px rgba(37,51,67,.035)}
+.nav-tabs .nav-link:not(.active){background:var(--white)}
+
+.lab-test-hypotheses{margin:10px 0 16px}.lab-test-interpretation{background:#fff;margin:16px 0 12px}.lab-test-label{font-weight:600;color:var(--ink)}.lab-assumption-table{width:auto;min-width:360px}.lab-bulk-export{margin:0 0 18px;flex-wrap:wrap}
+
+/* v0.6.0: graphite identity, distinct navigation levels, result-first typography. */
+:root{--graphite:#303236;--graphite-text:#F7F9FC;--graphite-muted:#D0D7DF;--result-type:17px;--result-header-type:17px;--explanation-type:15px}
+.lab-header{background:var(--graphite);color:var(--graphite-text);border-bottom:3px solid var(--accent)}
+.lab-header .lab-brand{color:#FFFFFF;font-weight:750}
+.lab-header .lab-subtitle,.lab-header .lab-version{color:var(--graphite-muted)}
+/* Keep the primary menu as buttons, even when Shiny emits the UL directly. */
+.lab-main #main_tab{position:sticky;top:0;z-index:100;gap:8px;padding:12px 0 8px;flex-wrap:wrap;border:0;background:var(--paper)}
+/* Secondary menu is a flat navigation rail, not another row of primary buttons. */
+.lab-desc-tabs .nav-tabs{display:flex;flex-wrap:wrap;gap:6px 12px;position:static;background:var(--card);padding:8px 12px 0;margin:0 0 16px;border:0;border-bottom:1px solid var(--border);border-radius:8px 8px 0 0;box-shadow:none}
+.lab-desc-tabs .nav-tabs .nav-link,.lab-desc-tabs .nav-tabs .nav-link:not(.active){font-size:14px;line-height:1.45;font-weight:600;padding:11px 14px 9px;color:#486173;background:#E8F4FD;border:1px solid #C8DFF0;border-bottom:3px solid #BFD8EB;border-radius:10px 10px 0 0;margin:0;box-shadow:none;white-space:normal}
+.lab-desc-tabs .nav-tabs .nav-link:not(.active):hover{background:#D8ECFA;color:var(--primary);border:1px solid #B4D5EC;border-bottom:3px solid var(--accent)}
+.lab-desc-tabs .nav-tabs .nav-link.active,.lab-desc-tabs .nav-tabs .nav-link.active:hover{font-weight:750;color:var(--primary);background:#FFFFFF;border:1px solid var(--border);border-bottom:3px solid var(--accent);border-radius:10px 10px 0 0;box-shadow:none}
+.lab-desc-tabs .nav-tabs .nav-link:focus-visible{outline:2px solid var(--accent-dark);outline-offset:-2px}
+/* Explanations are compact; the numerical result is the visual priority. */
+.lab-hypothesis:not(.lab-test-interpretation){background:var(--graphite);color:var(--graphite-text);border:1px solid #42474D;border-left:3px solid var(--accent);padding:12px 16px;font-size:var(--explanation-type);line-height:1.55;box-shadow:none}
+.lab-hypothesis:not(.lab-test-interpretation) h3{font-size:15px;font-weight:700;color:#FFFFFF;margin:0 0 7px}
+.lab-hypothesis:not(.lab-test-interpretation) p{margin:4px 0;color:var(--graphite-text)}
+.lab-hypothesis:not(.lab-test-interpretation) .lab-test-label{color:#E1EBF5;font-weight:650;margin-top:9px}
+.lab-hypothesis:not(.lab-test-interpretation) .lab-hint{color:var(--graphite-muted);margin:6px 0 0}
+.lab-test-interpretation{background:#FFFFFF;border:1px solid var(--border);border-left:3px solid #A6B8C9;font-size:var(--explanation-type);padding:12px 15px}
+.lab-test-interpretation h3{font-size:15px;font-weight:700;color:var(--primary)}
+.lab-result-section>.lab-summary-heading,.lab-result-section>h3{font-size:20px;line-height:1.4;font-weight:750;margin:6px 0 12px;color:var(--ink)}
+/* DT applies the custom class to the table itself, including scroll-header clones. */
+table.dataTable.lab-result-table,table.lab-result-table{font-size:var(--result-type);line-height:1.55;color:var(--ink);font-variant-numeric:tabular-nums}
+table.dataTable.lab-result-table thead th,table.dataTable.lab-result-table thead td{font-size:var(--result-header-type);font-weight:750;background:#E7EDF3!important;color:#253343;padding:11px 28px 11px 12px!important;border-bottom:2px solid #C5D2DF}
+table.dataTable.lab-result-table tbody td{font-size:var(--result-type);padding:10px 12px!important;line-height:1.55;border-bottom:1px solid #E5EAF0}
+table.dataTable.lab-result-table tbody tr:nth-child(even)>*{background:#F6F8FB!important}
+/* Regression assumption tables are native HTML rather than DT widgets. */
+.lab-assumption-table{font-size:var(--result-type);line-height:1.55;margin:12px 0 16px;font-variant-numeric:tabular-nums;min-width:360px}
+.lab-assumption-table th{font-size:var(--result-header-type);font-weight:750;background:#E7EDF3;border-bottom:2px solid #C5D2DF}
+.lab-assumption-table th,.lab-assumption-table td{padding:10px 12px}
+.lab-test-interpretation .lab-hyp-table{font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+.lab-test-interpretation .lab-hyp-table th{background:#EDF1F5;font-size:15px;font-weight:700}
+.lab-test-interpretation .lab-hyp-table th,.lab-test-interpretation .lab-hyp-table td{padding:8px 10px}
+@media(max-width:650px){:root{--result-type:16px;--result-header-type:16px;--explanation-type:14px}.lab-desc-tabs .nav-tabs{display:flex;gap:3px 10px;padding:3px 8px 0}.lab-desc-tabs .nav-tabs .nav-item{flex:0 1 auto;min-width:0}.lab-desc-tabs .nav-tabs .nav-link,.lab-desc-tabs .nav-tabs .nav-link:not(.active){width:auto;text-align:left;font-size:13px;padding:9px 7px 7px}.lab-result-section>.lab-summary-heading,.lab-result-section>h3{font-size:18px}table.dataTable.lab-result-table tbody td{padding:8px 10px!important}.lab-assumption-table th,.lab-assumption-table td{padding:8px 10px}}
+
+/* v0.6.2: compact, responsive result tables; retain the 17px result type. */
+.datatables:has(table.lab-result-table){overflow-x:auto;max-width:100%;min-width:0}
+.datatables:has(table.lab-result-table) .dataTables_wrapper,.datatables:has(table.lab-result-table) .dt-container{min-width:0;max-width:100%}
+table.dataTable.lab-result-table{width:100%!important;table-layout:auto;border-collapse:collapse!important}
+table.dataTable.lab-result-table thead th,table.dataTable.lab-result-table thead td{padding:9px 17px 9px 7px!important;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.25}
+table.dataTable.lab-result-table thead th.sorting_disabled{padding-right:7px!important}
+table.dataTable.lab-result-table tbody td{padding:8px 7px!important;white-space:normal;line-height:1.4}
+table.dataTable.lab-result-table thead th.sorting:before,table.dataTable.lab-result-table thead th.sorting:after{right:3px!important}
+.lab-table1 table.dataTable.lab-result-table th,.lab-table1 table.dataTable.lab-result-table td{white-space:normal;min-width:80px}
+@media(max-width:650px){table.dataTable.lab-result-table thead th,table.dataTable.lab-result-table tbody td{padding-left:5px!important;padding-right:5px!important}}
+
+/* v0.6.4: independent residual diagnostics and local TeX typesetting. */
+.lab-residual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.lab-residual-grid .lab-plot-card{min-width:0}.lab-residual-grid .lab-plot-card .shiny-plot-output{width:100%!important;max-width:100%}.lab-math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;font-size:1.06em;white-space:normal}.lab-math-display mjx-container{margin:.45em 0!important}.lab-formula-note{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}.lab-math-inline{display:inline-block;vertical-align:baseline}.lab-formula{min-width:0}.lab-residual-section{margin-top:20px}@media(max-width:850px){.lab-residual-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* MathJax SVG is the visual representation; assistive MathML stays available to screen readers only. */
+.lab-math mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.lab-math-display>mjx-container{display:block!important;text-align:center}
+.lab-fitted-model{margin-top:16px}.lab-fitted-model .lab-formula{margin:10px 0}.lab-fitted-model .lab-hyp-table td:last-child{text-align:left;white-space:normal}

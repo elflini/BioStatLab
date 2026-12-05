@@ -1,0 +1,1 @@
+MathJax 3.2.1 (https://www.mathjax.org/). Apache License 2.0. Bundled unmodified tex-svg.js; math-ui.js is BioStatLab integration.
