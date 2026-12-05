@@ -1,10 +1,8 @@
 # BioStatLab
 
-**Interactive Biostatistics Learning Laboratory · Learning Edition**
+**Interactive Biostatistics Learning Laboratory**
 
 Jin Hyun Nam (Bio-Health Big Data Lab)
-
-Current release: **0.7.1**
 
 BioStatLab is an R package for learning applied biostatistics through interactive, browser-based exercises with public clinical trial and related teaching datasets. It connects statistical concepts, R-based analysis, graphical diagnostics and interpretation in a local Shiny application.
 
@@ -32,25 +30,6 @@ remotes::install_github(
   repos = "https://cloud.r-project.org"
 )
 ```
-
-### From a local source archive
-
-If you have downloaded a versioned `BioStatLab_*.tar.gz` source package, install it in a fresh R session:
-
-```r
-if (!requireNamespace("remotes", quietly = TRUE)) {
-  install.packages("remotes", repos = "https://cloud.r-project.org")
-}
-
-remotes::install_local(
-  file.choose(),
-  dependencies = NA,
-  upgrade = "never",
-  repos = "https://cloud.r-project.org"
-)
-```
-
-Select the **tar.gz** file, not the development ZIP archive.
 
 ## Getting started
 
@@ -86,10 +65,6 @@ Typical workflow:
 | Longitudinal Analysis | Repeated measures ANOVA, linear and generalized linear mixed models, GEE |
 | Missing Data & MI | Missing-data exploration and multiple imputation with pooled estimates |
 
-Key learning features include interactive graphs and fitted-model prediction, model assumptions and diagnostics, mathematical notation rendered locally with MathJax, hypothesis-first result presentation, conditional coefficient interpretations in supported regression modules, and reproducible R code. Analysis settings and available controls vary by method.
-
-Results and figures can be exported using the analysis-level ZIP/PDF controls. CSV files use UTF-8 with a byte-order mark for Excel compatibility. Display rounding is separate from numerical computation; numeric result exports retain underlying precision.
-
 ## Teaching datasets
 
 BioStatLab's catalog registers 35 dataset entries from six existing R packages. Some entries are alternative representations of the same trial, related clinical datasets, reconstructed historical data or trial-based simulations; this is **not** a collection of 35 independent randomized trials.
@@ -104,8 +79,6 @@ BioStatLab's catalog registers 35 dataset entries from six existing R packages. 
 | [medicaldata](https://cran.r-project.org/package=medicaldata) | 8 | `indo_rct`, `polyps`, `licorice_gargle`, `opt`, `laryngoscope`, `supraclavicular`, `scurvy`, `strep_tb` |
 
 The data are loaded from their original installed packages rather than redistributed as patient records in BioStatLab. Each catalog entry identifies its source, study context, data structure and suggested learning uses. PBC defaults to the 312 randomized patients; the full 418-row dataset is also available.
-
-Variable dictionaries distinguish measurement scale, analysis type and analytical role. Provisional or unregistered metadata should be verified against the source documentation. Repeated records and patient-level observations are not interchangeable: ordinary descriptive summaries use rows as the observational unit. Users are responsible for observing original data-use conditions and citing the source studies and packages.
 
 ## Using the R functions directly
 
@@ -129,47 +102,4 @@ plot_distribution(d, "albumin", type = "continuous", kind = "histogram",
 
 For supported direct analysis interfaces, see `?analyse_trial`, `?analyse_advanced`, and `?power_trial`. Analysis tabs also provide R code reflecting their executed settings.
 
-## Design and performance
 
-The application uses modular Shiny components, on-demand initialization of analysis tabs, per-session dataset and metadata caches, active-tab variable selection updates, and dynamic registration of result outputs. Mathematical typesetting uses a bundled MathJax engine; no external CDN is required at runtime. Interactive prediction and power controls use debounced updates. These design choices aim to reduce unnecessary work while retaining statistical calculations and analysis settings.
-
-For optional R-side timing messages:
-
-```r
-options(BioStatLab.performance = TRUE)
-BioStatLab::biostat()
-```
-
-## Validation and limitations
-
-This is an educational package under active development, not a validated clinical decision-making system or a substitute for a protocol-specific statistical analysis plan. Users should check model assumptions, outcome definitions, censoring, clustering, missingness, and appropriate denominators before interpreting results. Classification metrics are apparent in-sample measures unless otherwise specified. Some complex sample-size methods use approximations or pilot-information scaling rather than simulation-based power; these assumptions are described in the app. Availability of a source dataset depends on the installed version of its source package.
-
-The repository includes R validation scripts and tests. After installation, run the following in R and inspect any failures:
-
-```r
-source(system.file("app", "validate_install.R", package = "BioStatLab"),
-       encoding = "UTF-8")
-source(system.file("app", "validate_performance.R", package = "BioStatLab"),
-       encoding = "UTF-8")
-```
-
-Additional tests cover regression, prediction, data metadata, design planning and result formatting. The v0.7.1 release has been checked with offline browser formula fixtures; full R/Shiny integration and performance benchmarks still require local execution. No measured speedup or complete statistical validation is claimed.
-
-## Citation
-
-If BioStatLab contributes to teaching or a publication, cite the package version you used and the original data sources and statistical methods. An R-generated software citation is available through:
-
-```r
-citation("BioStatLab")
-packageVersion("BioStatLab")
-```
-
-Suggested acknowledgement: *BioStatLab: Interactive Biostatistics Learning Laboratory, Learning Edition, Bio-Health Big Data Lab.* No DOI or publication citation is currently specified in the package.
-
-## License and contributions
-
-BioStatLab package code is distributed under the MIT license as declared in [DESCRIPTION](DESCRIPTION) and [LICENSE](LICENSE). The bundled MathJax engine is separately distributed under the Apache 2.0 license; see [its license](inst/app/mathjax/LICENSE.txt) and [notice](inst/app/mathjax/NOTICE.txt). Upstream R packages and datasets remain subject to their own terms.
-
-Bug reports and suggestions are welcome through [GitHub Issues](https://github.com/elflini/BioStatLab/issues) after publication. Please include the BioStatLab version, R version, operating system, selected dataset and method, reproducible steps, and any relevant error message. Do not submit identifiable patient data or other sensitive information.
-
-See [NEWS.md](NEWS.md) for release history.
