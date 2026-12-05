@@ -18,7 +18,7 @@ The Learning Edition is designed for students, instructors and researchers learn
 
 Requires R 4.1 or later (R 4.4 or later recommended), an internet connection for installation, and a recent version of Shiny and bslib. The package itself does not require compilation, although some dependencies may require platform-specific build tools when binary packages are unavailable.
 
-Once the repository is published, replace `YOUR_GITHUB_USERNAME` with the repository owner's actual GitHub username or organization name. The example assumes the repository is named `BioStatLab`.
+Once the repository is published, install BioStatLab from [elflini/BioStatLab](https://github.com/elflini/BioStatLab) using the following commands:
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) {
@@ -26,7 +26,7 @@ if (!requireNamespace("remotes", quietly = TRUE)) {
 }
 
 remotes::install_github(
-  "YOUR_GITHUB_USERNAME/BioStatLab",
+  "elflini/BioStatLab",
   dependencies = NA,
   upgrade = "never",
   repos = "https://cloud.r-project.org"
@@ -170,6 +170,6 @@ Suggested acknowledgement: *BioStatLab: Interactive Biostatistics Learning Labor
 
 BioStatLab package code is distributed under the MIT license as declared in [DESCRIPTION](DESCRIPTION) and [LICENSE](LICENSE). The bundled MathJax engine is separately distributed under the Apache 2.0 license; see [its license](inst/app/mathjax/LICENSE.txt) and [notice](inst/app/mathjax/NOTICE.txt). Upstream R packages and datasets remain subject to their own terms.
 
-Bug reports and suggestions are welcome through the GitHub repository's Issues page after publication. Please include the BioStatLab version, R version, operating system, selected dataset and method, reproducible steps, and any relevant error message. Do not submit identifiable patient data or other sensitive information.
+Bug reports and suggestions are welcome through [GitHub Issues](https://github.com/elflini/BioStatLab/issues) after publication. Please include the BioStatLab version, R version, operating system, selected dataset and method, reproducible steps, and any relevant error message. Do not submit identifiable patient data or other sensitive information.
 
 See [NEWS.md](NEWS.md) for release history.
