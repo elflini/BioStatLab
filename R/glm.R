@@ -54,10 +54,24 @@ lab_glm_analysis <- function(d,s,method,types) {
   stat<-if(fixed)if(family=="negative_binomial")2*(ll-as.numeric(stats::logLik(null)))else stats::deviance(null)-stats::deviance(fit) else (stats::deviance(null)-stats::deviance(fit))/df/sm$dispersion
   stat<-max(0,stat);pval<-if(fixed)stats::pchisq(stat,df,lower.tail=FALSE)else stats::pf(stat,df,rdf,lower.tail=FALSE)
   tabs<-list(Coefficients=coef,`Variable coding`=data.frame(Model_variable=main,Original_variable=vars,Transformation=tr,Reference=refs),Fit=data.frame(Family=family,Link=link,N=nrow(f),Excluded=nrow(d)-nrow(f),Residual_df=rdf,Deviance=stats::deviance(fit),Null_deviance=stats::deviance(null),Pearson_chisq=sum(pear^2),Pearson_dispersion=phi,Deviance_per_df=stats::deviance(fit)/rdf,Estimated_dispersion=sm$dispersion,Theta=if(family=="negative_binomial")fit$theta else NA_real_,LogLik=ll,AIC=if(quasi)NA_real_ else stats::AIC(fit),BIC=if(quasi)NA_real_ else stats::BIC(fit),Converged=fit$converged),`Overall model test`=data.frame(Test=if(fixed)"Likelihood ratio (chi-square)"else "F (dispersion adjusted; approximate except Gaussian)",Statistic=stat,df=df,df2=if(fixed)NA_real_ else rdf,p_value=pval))
+  # Diagnose the Poisson baseline on the identical complete-case design.
+  poisson_base<-NULL
+  if(count){
+    poisson_base<-tryCatch(if(family=="poisson")fit else lab_glm_fit(form,f,"poisson","log",contr),error=function(e)e)
+    if(inherits(poisson_base,"error")){
+      tabs$`Overdispersion diagnostics`<-data.frame(Model="Poisson",Pearson_chisq=NA_real_,Residual_df=NA_real_,Pearson_dispersion=NA_real_,Residual_deviance=NA_real_,Deviance_per_df=NA_real_,Status=conditionMessage(poisson_base))
+    }else{
+      m<-poisson_base; mu<-as.numeric(stats::fitted(m)); yy<-as.numeric(f[[s$y]]); dfp<-stats::df.residual(m); xp<-sum(stats::residuals(m,type="pearson")^2); dv<-stats::deviance(m)
+      tabs$`Overdispersion diagnostics`<-data.frame(Model="Poisson",Pearson_chisq=xp,Residual_df=dfp,Pearson_dispersion=xp/dfp,Residual_deviance=dv,Deviance_per_df=dv/dfp,Status="Fitted")
+      # Cameron-Trivedi auxiliary regression, NB2 alternative: Var(Y)=mu+a*mu^2.
+      ct<-tryCatch({a<-summary(stats::lm(I(((yy-mu)^2-yy)/mu)~0+mu))$coefficients; c(estimate=a[1,1],se=a[1,2],z=a[1,3])},error=function(e)c(estimate=NA_real_,se=NA_real_,z=NA_real_))
+      tabs$`Overdispersion tests`<-data.frame(Test=c("Pearson chi-square (approximate)","Cameron-Trivedi (NB2, one-sided)"),Statistic=c(xp,ct[3]),df=c(dfp,NA_real_),Dispersion_alpha=c(NA_real_,ct[1]),SE=c(NA_real_,ct[2]),p_value=c(stats::pchisq(xp,dfp,lower.tail=FALSE),stats::pnorm(ct[3],lower.tail=FALSE)),row.names=NULL)
+    }
+  }
   # Common count models use exactly the same response, rows and offset.
   if(count && isTRUE(s$compare)){
     fams<-c("poisson","quasipoisson","negative_binomial")
-    tabs$`Count model comparison`<-do.call(rbind,lapply(fams,function(fam){tryCatch({m<-if(fam==family)fit else lab_glm_fit(form,f,fam,"log",contr);q<-sum(stats::residuals(m,type="pearson")^2)/stats::df.residual(m);data.frame(Family=fam,N=stats::nobs(m),Pearson_dispersion=q,Theta=if(fam=="negative_binomial")m$theta else NA_real_,AIC=if(fam=="quasipoisson")NA_real_ else stats::AIC(m),BIC=if(fam=="quasipoisson")NA_real_ else stats::BIC(m),Status="Fitted")},error=function(e)data.frame(Family=fam,N=nrow(f),Pearson_dispersion=NA_real_,Theta=NA_real_,AIC=NA_real_,BIC=NA_real_,Status=conditionMessage(e)))}))
+    tabs$`Count model comparison`<-do.call(rbind,lapply(fams,function(fam){tryCatch({m<-if(fam==family)fit else if(fam=="poisson"&&!inherits(poisson_base,"error"))poisson_base else lab_glm_fit(form,f,fam,"log",contr);q<-sum(stats::residuals(m,type="pearson")^2)/stats::df.residual(m);data.frame(Family=fam,N=stats::nobs(m),Pearson_dispersion=q,Theta=if(fam=="negative_binomial")m$theta else NA_real_,AIC=if(fam=="quasipoisson")NA_real_ else stats::AIC(m),BIC=if(fam=="quasipoisson")NA_real_ else stats::BIC(m),Status="Fitted")},error=function(e)data.frame(Family=fam,N=nrow(f),Pearson_dispersion=NA_real_,Theta=NA_real_,AIC=NA_real_,BIC=NA_real_,Status=conditionMessage(e)))}))
   }
   # Response-scale predictions of the conditional mean, with link-scale Wald CI.
   nd<-f[1,,drop=FALSE];for(v in main)nd[[v]]<-if(is.factor(f[[v]]))factor(levels(f[[v]])[1],levels=levels(f[[v]]))else stats::median(f[[v]])

@@ -1,0 +1,15 @@
+library(BioStatLab)
+ns <- asNamespace('BioStatLab')
+notes <- character()
+notify <- function(ui, ...) notes <<- c(notes, ui)
+seen <- FALSE
+before <- getOption('warn')
+x <- withCallingHandlers(ns$lab_app_warnings({warning('model did not converge'); 42}, session=TRUE, notify=notify), warning=function(w) {seen <<- TRUE; invokeRestart('muffleWarning')})
+stopifnot(identical(x,42), !seen, identical(notes,'model did not converge'))
+notes <- character()
+patch <- paste0(sub('[.][0-9]+$','',as.character(getRversion())),'.999')
+ns$lab_app_warnings(warning(paste0("package 'example' was built under R version ",patch)), session=TRUE, notify=notify)
+stopifnot(length(notes)==0L)
+seen <- FALSE
+withCallingHandlers(ns$lab_app_warnings(warning('direct warning'), session=NULL), warning=function(w) {seen <<- TRUE; invokeRestart('muffleWarning')})
+stopifnot(seen, inherits(try(ns$lab_app_warnings(stop('error'),session=TRUE,notify=notify),silent=TRUE),'try-error'), identical(getOption('warn'),before))

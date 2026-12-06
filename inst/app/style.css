@@ -119,3 +119,59 @@ table.dataTable.lab-result-table thead th.sorting:before,table.dataTable.lab-res
 .lab-math mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 .lab-math-display>mjx-container{display:block!important;text-align:center}
 .lab-fitted-model{margin-top:16px}.lab-fitted-model .lab-formula{margin:10px 0}.lab-fitted-model .lab-hyp-table td:last-child{text-align:left;white-space:normal}
+
+/* v0.7.2: keep secondary navigation visible below the actual main menu height. */
+:root{--lab-main-nav-height:0px}
+.lab-desc-tabs .nav-tabs{position:sticky;top:var(--lab-main-nav-height);z-index:90;background:var(--card);box-shadow:0 3px 6px rgba(37,51,67,.07)}
+
+/* Descriptive plot palette swatches */
+.lab-palette-preview{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;max-width:100%}.lab-palette-preview span{display:block;width:29px;height:15px;border:1px solid rgba(37,51,67,.15);border-radius:3px}
+
+/* v0.7.5: blue input accents, scoped to Shiny controls inside page content.
+   Navigation, DataTables controls, buttons and plot palettes are unchanged. */
+.lab-main .tab-content .shiny-input-container {
+  --lab-input-bg: #F4F8FF;
+  --lab-input-border: #A5C2E9;
+  --lab-input-hover: #EAF3FF;
+  --lab-input-focus: #4F8FD9;
+  --lab-input-ink: #22384F;
+  --lab-input-label: #2E4A6B;
+  --lab-input-ring: rgba(79,143,217,.18);
+}
+.lab-main .tab-content .shiny-input-container :is(.control-label,.form-label) {
+  color: var(--lab-input-label); font-weight: 600;
+}
+.lab-main .tab-content .shiny-input-container :is(.form-control,.form-select,.selectize-input,.bootstrap-select > .dropdown-toggle) {
+  background-color: var(--lab-input-bg); border: 1px solid var(--lab-input-border);
+  color: var(--lab-input-ink); border-radius: 6px; box-shadow: none;
+}
+.lab-main .tab-content .shiny-input-container :is(.form-control,.form-select,.selectize-input,.bootstrap-select > .dropdown-toggle):not(:disabled):hover {
+  background-color: var(--lab-input-hover); border-color: #81AFE5;
+}
+.lab-main .tab-content .shiny-input-container :is(.form-control:focus,.form-select:focus,.selectize-input.focus,.selectize-input.dropdown-active,.bootstrap-select.show > .dropdown-toggle,.bootstrap-select > .dropdown-toggle:focus) {
+  background-color: #F8FBFF; border-color: var(--lab-input-focus);
+  box-shadow: 0 0 0 .18rem var(--lab-input-ring);
+}
+.lab-main .tab-content .shiny-input-container :is(.form-control,.form-select,.selectize-input,.bootstrap-select > .dropdown-toggle):disabled,
+.lab-main .tab-content .shiny-input-container :is(.selectize-control.disabled .selectize-input,.selectize-input.disabled,.bootstrap-select.disabled > .dropdown-toggle) {
+  background-color: #EFF2F6; border-color: #D8E0E8; color: #687687; box-shadow: none;
+}
+.lab-main .tab-content .shiny-input-container .selectize-input > input {color: var(--lab-input-ink);}
+.lab-main .tab-content .shiny-input-container .selectize-control.multi .selectize-input > div {background: #DCEBFC; color: #244B76;}
+.lab-main .tab-content .shiny-input-container :is(.selectize-dropdown,.bootstrap-select .dropdown-menu) {
+  background-color: #FFFFFF; border: 1px solid var(--lab-input-border);
+  box-shadow: 0 6px 18px rgba(46,74,107,.10);
+}
+.lab-main .tab-content .shiny-input-container :is(.selectize-dropdown .active,.selectize-dropdown .option:hover,.bootstrap-select .dropdown-item:hover,.bootstrap-select .dropdown-item:focus) {
+  background-color: #E2EFFF; color: #1F3E5A;
+}
+.lab-main .tab-content .shiny-input-container :is(input[type=radio],input[type=checkbox]) {accent-color: #3679BE;}
+.lab-main .tab-content .shiny-input-container .form-check-input:not(:checked) {background-color: #F4F8FF; border-color: #8DB2DF;}
+.lab-main .tab-content .shiny-input-container .form-check-input:checked {background-color: #3679BE; border-color: #3679BE;}
+.lab-main .tab-content .shiny-input-container .form-check-input:focus {border-color: var(--lab-input-focus); box-shadow: 0 0 0 .18rem var(--lab-input-ring);}
+.lab-main .tab-content .shiny-input-container .irs--shiny .irs-line {background: #E2EEFC; border-color: var(--lab-input-border);}
+.lab-main .tab-content .shiny-input-container .irs--shiny :is(.irs-bar,.irs-single,.irs-from,.irs-to) {background: #3679BE; border-color: #3679BE;}
+.lab-main .tab-content .shiny-input-container .irs--shiny .irs-handle {border-color: #3679BE;}
+.lab-main .tab-content .shiny-input-container .irs--shiny :is(.irs-single,.irs-from,.irs-to)::before {border-top-color: #3679BE;}
+
+.lab-glm-covariates .shiny-input-container{width:100%!important;max-width:100%}.lab-glm-covariates .shiny-options-group{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}.lab-glm-covariates .checkbox,.lab-glm-covariates .form-check{min-width:0;overflow-wrap:anywhere}@media(max-width:1000px){.lab-glm-covariates .shiny-options-group{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.lab-glm-covariates .shiny-options-group{grid-template-columns:1fr}}

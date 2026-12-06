@@ -2,7 +2,10 @@ lab_panel <- function(step,title,...) shiny::div(class="lab-panel",shiny::div(cl
 lab_row <- function(...) shiny::div(class="lab-controls",...)
 lab_metric <- function(label,value) shiny::div(class="lab-metric",shiny::div(class="lab-metric-label",label),shiny::div(class="lab-metric-value",value))
 lab_code <- function(id) shiny::tags$details(class="lab-code",shiny::tags$summary("R 코드"),shiny::verbatimTextOutput(id),lab_copy_button(id))
-lab_hint <- function(...) shiny::div(class="lab-hint",...)
+# Routine instructional prose is omitted throughout the app.
+lab_hint <- function(...) NULL
+# Keep source metadata and analysis-specific diagnostic information visible.
+lab_essential_note <- function(...) shiny::div(class="lab-hint",...)
 # Display policy only: the data and numeric sort keys remain unrounded.
 lab_is_p_column <- function(nm) {
   grepl("(^p$|^p[_. -]?(value|adj|adjusted|pooled|welch|gg|hf|raw|unadjusted|exact|asymptotic|bonferroni|holm)($|[_. -])|^pr\\(|^p[ -]?value$|^p[.]?adj$)",nm,ignore.case=TRUE)
@@ -114,21 +117,21 @@ lab_copy_button <- function(target,label="Copy Code") {
 
 # Common export helpers: analysis modules reuse the same reactive plot object.
 lab_write_png <- function(file,plot,width=8,height=5) {
-  ggplot2::ggsave(filename=file,plot=plot,device="png",width=width,height=height,units="in",dpi=300,bg="white",limitsize=TRUE)
+  lab_app_warnings(ggplot2::ggsave(filename=file,plot=plot,device="png",width=width,height=height,units="in",dpi=300,bg="white",limitsize=TRUE))
 }
 lab_write_pdf <- function(file,plots,width=8,height=5) {
   stopifnot(length(plots)>0L,all(vapply(plots,inherits,logical(1),"ggplot")))
   if(capabilities("cairo")) grDevices::cairo_pdf(filename=file,width=width,height=height,onefile=TRUE) else grDevices::pdf(file=file,width=width,height=height,onefile=TRUE)
   dev<-grDevices::dev.cur()
   on.exit(grDevices::dev.off(dev),add=TRUE)
-  for(p in plots) print(p)
+  lab_app_warnings(for(p in plots) print(p))
   invisible(file)
 }
 lab_download_plots <- function(filename,plots) shiny::downloadHandler(
   filename=function()filename,contentType="application/pdf",
   content=function(file)lab_write_pdf(file,plots()))
 lab_register_plot <- function(output,id,plot) {
-  output[[id]]<-shiny::renderPlot(print(plot()),res=105)
+  output[[id]]<-shiny::renderPlot(lab_app_warnings(print(plot())),res=105)
   invisible(NULL)
 }
 

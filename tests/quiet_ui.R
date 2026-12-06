@@ -1,0 +1,7 @@
+library(BioStatLab)
+ns <- asNamespace("BioStatLab")
+stopifnot(is.null(ns$lab_hint("routine instruction")))
+stopifnot(grepl("source metadata", as.character(ns$lab_essential_note("source metadata")), fixed=TRUE))
+formula <- as.character(ns$lab_math_panel("x", "routine caption"))
+stopifnot(grepl("lab-math", formula, fixed=TRUE), !grepl("routine caption", formula, fixed=TRUE))
+stopifnot(grepl("fitted note", as.character(ns$lab_math_panel("x", "fitted note", show_note=TRUE)), fixed=TRUE))

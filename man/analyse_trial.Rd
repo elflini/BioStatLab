@@ -6,7 +6,7 @@
 \arguments{
 \item{data}{A patient-level data frame from the curated dataset registry, optionally filtered in advance.}
 \item{method}{One of ttest, wilcoxon, one_way, two_way, kruskal, chi, risk, mcnemar, diagnostic, km, logrank, cox, parametric, aft, correlation, simple_linear, multiple_linear, polynomial, simple_logistic, multiple_logistic, glm_gaussian, glm_binomial, glm_count, glm_positive.}
-\item{settings}{Named list of method-specific settings. Obtain the current settings from the app's R code panel. Every method requires alpha. For two_way, optional anova_model is main or interaction (default), subgroup is a_within_b (default), b_within_a, both or none, and subgroup_method is pooled (default) or separate.}
+\item{settings}{Named list of method-specific settings. Obtain the current settings from the app's R code panel. Every method requires alpha. For two_way, optional anova_model is main or interaction (default), subgroup is a_within_b (default), b_within_a, both or none, subgroup_method is pooled (direct API default) or separate (app default), and simple_direction independently selects the same directions for model-based pairwise simple effects (defaults to subgroup).}
 \item{types}{Named character vector of analysis variable types; inferred from the registry if omitted.}
 \item{dataset}{Dataset key from dataset_catalog().}
 }

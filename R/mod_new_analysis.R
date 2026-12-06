@@ -5,7 +5,7 @@ lab_new_results <- function(input,output,session,last,method,prediction=NULL) {
   output$results<-shiny::renderUI({x<-last();if(is.null(x))return(lab_hint("분석 결과가 여기에 표시됩니다."));lab_teach_results_ui(x$result,method,ns,exclude=if(logit)classification_sections else character())})
   if(logit)output$classifier_results<-shiny::renderUI({x<-last();if(is.null(x))return(lab_hint("먼저 모형을 적합하세요."));lab_teach_results_ui(x$result,method,ns,include=classification_sections,header=FALSE)})
   lab_register_result_outputs(output,last,function(j){force(j);DT::renderDT({r<-get();shiny::req(length(r$tables)>=j);cl<-logit&&identical(names(r$tables)[j],"Classification");lab_dt(if(cl)lab_classification_display(r$tables[[j]])else r$tables[[j]],page=if(cl)50 else 10,wide=TRUE)})},
-    function(j){force(j);shiny::renderPlot({r<-get();shiny::req(length(r$plots)>=j);print(r$plots[[j]])},res=105)})
+    function(j){force(j);shiny::renderPlot({r<-get();shiny::req(length(r$plots)>=j);lab_app_warnings(print(r$plots[[j]]))},res=105)})
   export_result<-function(){r<-get();if(logit)r$tables[["Classification metrics"]]<-lab_classification_display(r$tables$Classification);if(!is.null(prediction))r<-lab_export_prediction(r,prediction());r}
   export_code<-function(){x<-last();shiny::req(x);c(x$code,if(!is.null(prediction))lab_prediction_code(prediction()))}
   output$all_results<-lab_download_results(paste0("BioStatLab_",method,"_results.zip"),export_result,export_code)

@@ -60,15 +60,15 @@ cat("BioStatLab execution-log smoke checks passed.\n")
 # v0.1.2: multi-variable frequency summaries, missing denominators and empty data.
 w <- data.frame(g=c("A","A","B",NA,""), h=c(1,2,2,Inf,NA),
                 empty=factor(rep(NA_character_,5),levels=c("Yes","No")))
-cs <- describe_categories(w,c("g","h","empty"))
+cs <- describe_categories(w,c("g","h","empty"),missing="include")
 for (v in c("g","h")) {
   k <- cs[cs$Variable==v,,drop=FALSE]
-  stopifnot(sum(k$N)==5L,sum(k$Percent,na.rm=TRUE)==100,
-            k$N[is.na(k$Percent)]==2L)
+  stopifnot(sum(k$N)==5L,sum(k$Percent)==100,
+            k$N[k$Level=="Missing (NA)"]==2L)
 }
-stopifnot(cs$N[cs$Variable=="empty"]==5L,is.na(cs$Percent[cs$Variable=="empty"]))
+stopifnot(cs$N[cs$Variable=="empty"]==5L,cs$Percent[cs$Variable=="empty"]==100)
 zero <- describe_categories(w[0,,drop=FALSE],"g")
-stopifnot(nrow(zero)==1L,zero$N==0L,is.na(zero$Percent),nrow(describe_categories(w,character()))==0L)
+stopifnot(nrow(zero)==0L,nrow(describe_categories(w,character()))==0L)
 # Verify the reset and independent checkbox groups are present in the UI.
 ui_html <- paste(c(as.character(BioStatLab:::app_ui()),unlist(lapply(BioStatLab:::lab_module_registry(),function(z)as.character(z$ui())))),collapse="\n")
 stopifnot(grepl("data-reset_filter",ui_html,fixed=TRUE),
@@ -185,8 +185,8 @@ r <- go("ttest");ref <- t.test(y[g=="A"],y[g=="B"]);stopifnot(isTRUE(all.equal(r
 for(des in c("one","paired")) stopifnot(nrow(go("ttest",list(design=des))$tables$Test)==1L)
 for(des in c("one","paired","independent")) stopifnot(nrow(go("wilcoxon",list(design=des))$tables$Test)==1L)
 r <- go("one_way");stopifnot(isTRUE(all.equal(r$tables$ANOVA[1,"F value"],anova(lm(y~g))[1,"F value"])))
-r <- go("two_way");stopifnot(nrow(r$tables$`Type III ANOVA`)==3L,nrow(r$tables$`Cell means`)==6L)
-r <- go("kruskal");stopifnot(isTRUE(all.equal(r$tables$Test$p_value,kruskal.test(y,g)$p.value)),nrow(r$tables$Dunn)==3L)
+r <- go("two_way");stopifnot(nrow(r$tables$`Type III ANOVA`)==4L,nrow(r$tables$`Cell means`)==6L)
+r <- go("kruskal");stopifnot(isTRUE(all.equal(r$tables$Test$p_value,kruskal.test(y,g)$p.value)),nrow(r$tables$Posthoc)==3L)
 r <- go("chi");stopifnot(isTRUE(all.equal(r$tables$Test$p_value[1],chisq.test(table(g,h),correct=FALSE)$p.value)))
 r <- go("risk");stopifnot(nrow(r$tables$Effects)==3L)
 r <- go("mcnemar",list(design="threshold"));stopifnot(nrow(r$tables$Discordance)==1L)
@@ -239,7 +239,7 @@ grun<-function(method,settings)analyse_trial(gd,method,settings,gtypes,"ACTG175"
 gcheck<-function(res,fit)stopifnot(isTRUE(all.equal(unname(res$tables$Coefficients$Beta),unname(coef(fit)),tolerance=1e-7)),all(vapply(res$plots,inherits,logical(1),"ggplot")),length(res$tables)<=12L,length(res$plots)<=8L)
 gr<-grun("glm_gaussian",gs);gcheck(gr,lm(normal~x+g,data=gd));stopifnot(gr$tables$Fit$N==gn)
 for(glink in c("logit","probit","cloglog")) {s1<-utils::modifyList(gs,list(y="binary",family="binomial",link=glink));gr<-grun("glm_binomial",s1);gcheck(gr,glm(binary~x+g,data=gd,family=binomial(glink)));stopifnot(gr$tables$Classification$AUC>=0,gr$tables$Classification$AUC<=1)}
-for(gfam in c("poisson","quasipoisson","negative_binomial")) {s1<-utils::modifyList(gs,list(y="count",family=gfam,link="log",exposure="exposure",compare=TRUE));gr<-grun("glm_count",s1);gref<-if(gfam=="negative_binomial")MASS::glm.nb(count~x+g+offset(log(exposure)),data=gd)else glm(count~x+g+offset(log(exposure)),data=gd,family=if(gfam=="poisson")poisson()else quasipoisson());gcheck(gr,gref);stopifnot("IRR" %in% names(gr$tables$Coefficients),nrow(gr$tables$`Count model comparison`)==3,all(gr$tables$`Count model comparison`$N==gn));if(gfam=="quasipoisson")stopifnot(is.na(gr$tables$Fit$AIC),is.na(gr$tables$Fit$BIC))}
+for(gfam in c("poisson","quasipoisson","negative_binomial")) {s1<-utils::modifyList(gs,list(y="count",family=gfam,link="log",exposure="exposure",compare=TRUE));gr<-grun("glm_count",s1);gref<-if(gfam=="negative_binomial")MASS::glm.nb(count~x+g+offset(log(exposure)),data=gd)else glm(count~x+g+offset(log(exposure)),data=gd,family=if(gfam=="poisson")poisson()else quasipoisson());gcheck(gr,gref);stopifnot("IRR" %in% names(gr$tables$Coefficients),nrow(gr$tables$`Count model comparison`)==3,all(gr$tables$`Count model comparison`$N==gn));stopifnot(nrow(gr$tables$`Overdispersion tests`)==2L, isTRUE(all.equal(gr$tables$`Overdispersion diagnostics`$Pearson_dispersion,gr$tables$`Count model comparison`$Pearson_dispersion[1])));if(gfam=="quasipoisson")stopifnot(is.na(gr$tables$Fit$AIC),is.na(gr$tables$Fit$BIC))}
 for(gfam in c("Gamma","inverse.gaussian")){s1<-utils::modifyList(gs,list(y="positive",family=gfam,link="log"));gr<-grun("glm_positive",s1);gcheck(gr,glm(positive~x+g,data=gd,family=if(gfam=="Gamma")Gamma("log")else inverse.gaussian("log")));stopifnot(all(gr$tables$`Conditional predictions`$Fit>0))}
 for(p in gr$plots) invisible(ggplot2::ggplot_build(p))
 bad<-gd;bad$positive[1]<-0;stopifnot(inherits(try(analyse_trial(bad,"glm_positive",utils::modifyList(gs,list(y="positive",family="Gamma",link="log")),gtypes,"ACTG175"),silent=TRUE),"try-error"))
@@ -252,7 +252,7 @@ cat("BioStatLab v0.4.0 GLM smoke checks passed. Verify Shiny tabs and downloads 
 tr<-list(tables=list(Test=data.frame(Test=c("a","b","c"),p_value=c(.05,.051,NA_real_))))
 ht<-BioStatLab:::lab_teach_tests(tr,"ttest",list(alpha=.05,design="one",mu=0))
 stopifnot(nrow(ht)==3L,ht$Decision[1]!=ht$Decision[2],ht$Decision[2]!=ht$Decision[3],identical(ht$P_value,tr$tables$Test$p_value))
-tr<-list(tables=list(Dunn=data.frame(A="A",B="B",p_value=.01,p_adjusted=.08)))
+tr<-list(tables=list(Posthoc=data.frame(A="A",B="B",p_value=.01,p_adjusted=.08)))
 ht<-BioStatLab:::lab_teach_tests(tr,"kruskal",list(alpha=.05,adjust="holm"))
 stopifnot(identical(ht$P_value,.08),grepl("adjusted",ht$P_basis,fixed=TRUE),ht$Decision==BioStatLab:::lab_teach_tests(list(tables=list(Test=data.frame(Test="b",p_value=.08))),"ttest",list(alpha=.05,design="one",mu=0))$Decision)
 tr<-go("ttest");stopifnot(nrow(tr$teaching)>=2L,all(tr$teaching$Alpha==s$alpha),all(BioStatLab:::lab_plot_sections("ttest",tr) %in% names(tr$tables)))
@@ -295,12 +295,15 @@ local({
   m1 <- lm(y~g*h,z,contrasts=list(g="contr.sum",h="contr.sum"))
   r0 <- go(anova_model="main"); r1 <- go(anova_model="interaction")
   eq <- function(x,y) isTRUE(all.equal(as.numeric(x),as.numeric(y),tolerance=1e-8))
-  stopifnot(nrow(r0$tables$`Type III ANOVA`)==2L,nrow(r1$tables$`Type III ANOVA`)==3L,
-    eq(r0$tables$`Type III ANOVA`$F,car::Anova(m0,type=3)[c("g","h"),"F value"]),
-    eq(r1$tables$`Type III ANOVA`$F,car::Anova(m1,type=3)[c("g","h","g:h"),"F value"]),
+  stopifnot(nrow(r0$tables$`Type III ANOVA`)==3L,nrow(r1$tables$`Type III ANOVA`)==4L,
+    eq(head(r0$tables$`Type III ANOVA`$F,-1),car::Anova(m0,type=3)[c("g","h"),"F value"]),
+    eq(head(r1$tables$`Type III ANOVA`$F,-1),car::Anova(m1,type=3)[c("g","h","g:h"),"F value"]),
     eq(r0$tables$`Interaction model comparison`$p_value,anova(m0,m1)[2,"Pr(>F)"]),
     nrow(r1$tables$`Subgroup ANOVA`)==5L,nrow(r1$tables$`Simple effects`)==9L,
     eq(r1$tables$`Subgroup ANOVA`$p_adjusted,p.adjust(r1$tables$`Subgroup ANOVA`$p_value,"holm")))
+  stopifnot(nrow(r1$tables$`Summary - Factor A`)==3L,nrow(r1$tables$`Summary - Factor B`)==2L,nrow(r1$tables$`Summary - A x B`)==6L,nrow(r1$tables$`Posthoc - Factor A`)==3L,nrow(r1$tables$`Posthoc - Factor B`)==1L,tail(r1$tables$`Type III ANOVA`$df,1)==df.residual(m1))
+  independent <- go(subgroup="a_within_b",simple_direction="b_within_a",subgroup_method="separate")
+  stopifnot(all(independent$tables$`Subgroup ANOVA`$Stratifier=="h"),all(independent$tables$`Simple effects`$Stratifier=="g"))
   p0 <- r0$tables$`Simple effects`;p0 <- p0[p0$Stratifier=="h",]
   stopifnot(eq(p0$Difference[p0$Level=="F"],p0$Difference[p0$Level=="M"]))
   rr <- go(anova_model="interaction",subgroup_method="separate")$tables$`Subgroup ANOVA`
@@ -357,3 +360,8 @@ for (wide in c(FALSE, TRUE)) {
 }
 stopifnot(identical(BioStatLab:::lab_home_catalog()$x$options$searching,TRUE))
 cat("BioStatLab v0.5.2 result table options checks passed.\n")
+
+# v0.7.10: Kruskal-Wallis posthoc label and final power tab.
+stopifnot("Posthoc" %in% names(go("kruskal")$tables), !"Dunn" %in% names(go("kruskal")$tables))
+ui_order <- as.character(BioStatLab:::app_ui())
+stopifnot(regexpr('>Missing Data &amp; MI<', ui_order, fixed=TRUE)[1] > 0L, regexpr('>Sample size &amp; Power<', ui_order, fixed=TRUE)[1] > regexpr('>Missing Data &amp; MI<', ui_order, fixed=TRUE)[1])

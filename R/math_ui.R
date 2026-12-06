@@ -3,8 +3,8 @@ lab_math <- function(tex, display=TRUE) {
   tag<-if(display)shiny::tags$div else shiny::tags$span
   tag(class=if(display) "lab-math lab-math-display" else "lab-math lab-math-inline", `data-display`=if(display) "true" else "false", tex)
 }
-lab_math_panel <- function(tex=NULL, note=NULL) {
-  shiny::div(class="lab-formula", if(length(tex)&&!is.na(tex)&&nzchar(tex))lab_math(tex), if(length(note)&&!is.na(note)&&nzchar(note))shiny::p(class="lab-formula-note",note))
+lab_math_panel <- function(tex=NULL, note=NULL, show_note=FALSE) {
+  shiny::div(class="lab-formula", if(length(tex)&&!is.na(tex)&&nzchar(tex))lab_math(tex), if(isTRUE(show_note)&&length(note)&&!is.na(note)&&nzchar(note))shiny::p(class="lab-formula-note",note))
 }
 lab_inference_tex <- c(
   ttest="t=\\frac{\\widehat{\\theta}-\\theta_0}{\\operatorname{SE}(\\widehat{\\theta})}",

@@ -107,7 +107,7 @@ lab_anova_analysis <- function(d,s,method) {
     f<-stats::kruskal.test(x,g);r<-rank(x); n<-length(r); ns<-table(g); rs<-tapply(r,g,mean);tie<-sum(table(x)^3-table(x))/(12*(n-1));v<-n*(n+1)/12-tie
     lab_require(v>0,"All observations are tied."); ps<-utils::combn(levels(g),2,simplify=FALSE)
     post<-do.call(rbind,lapply(ps,function(k){z<-(rs[k[1]]-rs[k[2]])/sqrt(v*(1/ns[k[1]]+1/ns[k[2]]));data.frame(A=k[1],B=k[2],Z=unname(z),p_value=2*stats::pnorm(-abs(z)))}));post$p_adjusted<-stats::p.adjust(post$p_value,adjust)
-    tabs$Ranks<-data.frame(Group=names(ns),N=as.integer(ns),Rank_sum=as.numeric(rs*ns));tabs$Test<-lab_htest(f);tabs$Dunn<-post;plots$`Rejection region`<-lab_reject(unname(f$statistic),unname(f$parameter),s$alpha,"chi")
+    tabs$Ranks<-data.frame(Group=names(ns),N=as.integer(ns),Rank_sum=as.numeric(rs*ns));tabs$Test<-lab_htest(f);tabs$Posthoc<-post;plots$`Rejection region`<-lab_reject(unname(f$statistic),unname(f$parameter),s$alpha,"chi")
     return(lab_result(tabs,plots,"Kruskal-Wallis with tie correction; Dunn pairwise normal approximation with selected multiplicity adjustment."))
   }
   if(method=="one_way") {
@@ -119,6 +119,9 @@ lab_anova_analysis <- function(d,s,method) {
     return(lab_result(tabs,plots,"One-way ANOVA, Welch ANOVA, median-centered Levene; posthoc pooled MSE and Welch p-values adjusted separately. Welch intervals are unadjusted."))
   }
   h<-factor(h[ok]);lab_require(nlevels(h)>=2L && all(table(g,h)>=2L),"Two-way ANOVA requires at least two observations in every A × B cell.")
+  tabs<-list(`Summary - Factor A`=lab_summ_groups(x,g,conf),`Summary - Factor B`=lab_summ_groups(x,h,conf))
+  cell_summary<-do.call(rbind,lapply(levels(g),function(i)do.call(rbind,lapply(levels(h),function(j){z<-x[g==i & h==j];data.frame(Factor_A=i,Factor_B=j,as.list(num_summary(z,conf)),check.names=FALSE,row.names=NULL)}))))
+  names(tabs[[1]])[1]<-s$group;names(tabs[[2]])[1]<-s$group2;names(cell_summary)[1:2]<-c(s$group,s$group2);rownames(cell_summary)<-NULL;tabs$`Summary - A x B`<-cell_summary
   model<-if(is.null(s$anova_model)) "interaction" else s$anova_model
   direction<-if(is.null(s$subgroup)) "a_within_b" else s$subgroup
   approach<-if(is.null(s$subgroup_method)) "pooled" else s$subgroup_method
@@ -134,6 +137,7 @@ lab_anova_analysis <- function(d,s,method) {
   at<-attr(mm,"assign");terms<-attr(stats::terms(f),"term.labels")
   a<-do.call(rbind,lapply(seq_along(terms),function(i){reduced<-stats::lm.fit(mm[,at!=i,drop=FALSE],x);ss<-max(0,sum(reduced$residuals^2)-sse);dff<-rank-reduced$rank;F<-ss/dff/(sse/df);data.frame(Term=terms[i],SS=ss,df=dff,df2=df,MS=ss/dff,F=F,p_value=stats::pf(F,dff,df,lower.tail=FALSE),Partial_eta_squared=ss/(ss+sse))}))
   a$Term<-c(s$group,s$group2,if(model=="interaction")paste(s$group,s$group2,sep=" : "))
+  a<-rbind(a,data.frame(Term="Residuals",SS=sse,df=df,df2=NA_real_,MS=sse/df,F=NA_real_,p_value=NA_real_,Partial_eta_squared=NA_real_))
   tabs$`Type III ANOVA`<-a
   tabs$`Model fit`<-do.call(rbind,lapply(c("Main effects","Interaction"),function(k){m<-if(k=="Main effects")main else full;sm<-summary(m);data.frame(Model=k,Selected=(k==(if(model=="main")"Main effects"else "Interaction")),N=stats::nobs(m),Residual_df=stats::df.residual(m),SSE=sum(stats::residuals(m)^2),R_squared=sm$r.squared,Adjusted_R_squared=sm$adj.r.squared,AIC=stats::AIC(m),BIC=stats::BIC(m))}))
   cmp<-stats::anova(main,full)
@@ -144,14 +148,25 @@ lab_anova_analysis <- function(d,s,method) {
   # Simple-effect omnibus and pairwise tests, in either direction. The pooled
   # approach uses the selected model covariance; separate fits use each stratum's MSE.
   newmm<-stats::model.matrix(stats::delete.response(stats::terms(f)),cells,contrasts.arg=f$contrasts);V<-stats::vcov(f)
+  # Equal-weight marginal means from the selected factorial model.
+  for(aa in c(TRUE,FALSE)){
+    lev<-levels(if(aa)g else h); M<-do.call(rbind,lapply(lev,function(k)colMeans(newmm[if(aa)cells$g==k else cells$h==k,,drop=FALSE])))
+    posthoc<-do.call(rbind,lapply(utils::combn(seq_along(lev),2,simplify=FALSE),function(pair){L<-M[pair[1],]-M[pair[2],];est<-sum(L*stats::coef(f));se<-sqrt(max(0,drop(L%*%V%*%L)));tt<-if(se>0)est/se else NA_real_;crit<-stats::qt(1-s$alpha/2,df);data.frame(A=lev[pair[1]],B=lev[pair[2]],Difference=est,SE=se,df=df,t=tt,CI_lower=est-crit*se,CI_upper=est+crit*se,p_value=2*stats::pt(-abs(tt),df))}))
+    posthoc$p_adjusted<-stats::p.adjust(posthoc$p_value,adjust);tabs[[if(aa)"Posthoc - Factor A" else "Posthoc - Factor B"]]<-posthoc
+  }
   pp<-list(); omnibus<-list()
-  directions<-switch(direction,none=character(),a_within_b="a_within_b",b_within_a="b_within_a",both=c("a_within_b","b_within_a"))
+  simple_direction<-if(is.null(s$simple_direction))direction else s$simple_direction
+  lab_require(simple_direction %in% c("none","a_within_b","b_within_a","both"),"Invalid simple effect direction.")
+  for(pass in c("subgroup","simple")){
+  current_direction<-if(pass=="subgroup")direction else simple_direction
+  current_approach<-if(pass=="subgroup")approach else "pooled"
+  directions<-switch(current_direction,none=character(),a_within_b="a_within_b",b_within_a="b_within_a",both=c("a_within_b","b_within_a"))
   for(dr in directions){
     aa<-dr=="a_within_b";within<-if(aa)h else g;tested<-if(aa)g else h
     wname<-if(aa)s$group2 else s$group;tname<-if(aa)s$group else s$group2
     for(k in levels(within)){
       ix<-which(if(aa)cells$h==k else cells$g==k);lev<-as.character(if(aa)cells$g[ix] else cells$h[ix]);K<-length(ix)
-      if(approach=="pooled"){
+      if(current_approach=="pooled"){
         M<-newmm[ix,,drop=FALSE];beta<-stats::coef(f);covar<-V;dd<-df
       }else{
         idx<-within==k;z<-data.frame(y=x[idx],factor_level=factor(tested[idx],levels=lev));subfit<-stats::lm(y~factor_level,z)
@@ -161,20 +176,23 @@ lab_anova_analysis <- function(d,s,method) {
       tag<-paste0(wname," = ",k," / ",tname);valid<-dd>0&&all(is.finite(covar))&&any(diag(covar)>0)
       L<-sweep(M[-1,,drop=FALSE],2,M[1,],"-");est<-drop(L%*%beta);C<-L%*%covar%*%t(L)
       Fstat<-if(valid)tryCatch(drop(crossprod(est,solve(C,est)))/(K-1L),error=function(e)NA_real_)else NA_real_
-      omnibus[[length(omnibus)+1L]]<-data.frame(Test=tag,Stratifier=wname,Level=k,Factor=tname,N=sum(within==k),df=K-1L,df2=dd,F=Fstat,p_value=stats::pf(Fstat,K-1L,dd,lower.tail=FALSE))
-      for(pair in utils::combn(seq_len(K),2,simplify=FALSE)){
+      if(pass=="subgroup")omnibus[[length(omnibus)+1L]]<-data.frame(Test=tag,Stratifier=wname,Level=k,Factor=tname,N=sum(within==k),df=K-1L,df2=dd,F=Fstat,p_value=stats::pf(Fstat,K-1L,dd,lower.tail=FALSE))
+      if(pass=="simple")for(pair in utils::combn(seq_len(K),2,simplify=FALSE)){
         L<-M[pair[1],]-M[pair[2],];est<-sum(L*beta);se<-sqrt(max(0,drop(L%*%covar%*%L)));tt<-if(valid&&is.finite(se)&&se>0)est/se else NA_real_;crit<-stats::qt(1-s$alpha/2,dd)
         pp[[length(pp)+1L]]<-data.frame(Within=tag,Stratifier=wname,Level=k,Factor=tname,A=lev[pair[1]],B=lev[pair[2]],Difference=est,SE=se,df=dd,t=tt,CI_lower=if(is.finite(tt))est-crit*se else NA_real_,CI_upper=if(is.finite(tt))est+crit*se else NA_real_,p_value=2*stats::pt(-abs(tt),dd))
       }
     }
   }
+  }
   plots<-list(`Interaction plot`=ggplot2::ggplot(cells,ggplot2::aes(g,fit,colour=h,group=h))+ggplot2::geom_line()+ggplot2::geom_point()+ggplot2::geom_errorbar(ggplot2::aes(ymin=lwr,ymax=upr),width=.08)+ggplot2::labs(x=s$group,y=s$y,colour=s$group2,subtitle=if(model=="main")"Additive model: fitted cell means and pointwise CI"else "Interaction model: fitted cell means and pointwise CI")+ggplot2::theme_minimal(),`Residual Q-Q`=lab_qq(stats::residuals(f),factor(rep("Residuals",length(x)))))
   if(length(omnibus)){
     om<-do.call(rbind,omnibus);om$p_adjusted<-stats::p.adjust(om$p_value,adjust);tabs$`Subgroup ANOVA`<-om
+  }
+  if(length(pp)){
     post<-do.call(rbind,pp);post$p_adjusted<-stats::p.adjust(post$p_value,adjust);tabs$`Simple effects`<-post
     post$Contrast<-paste(post$A,"−",post$B);plots$`Subgroup contrasts and CI`<-ggplot2::ggplot(post,ggplot2::aes(Difference,Contrast))+ggplot2::geom_vline(xintercept=0,linetype=2,colour="#888888")+ggplot2::geom_segment(ggplot2::aes(x=CI_lower,xend=CI_upper,yend=Contrast),colour="#477EA5",linewidth=.8,na.rm=TRUE)+ggplot2::geom_point(colour="#31475E",size=2,na.rm=TRUE)+ggplot2::facet_wrap(~Within,scales="free_y")+ggplot2::labs(x="Mean difference (pointwise CI; not multiplicity-adjusted)",y=NULL)+ggplot2::theme_minimal()
   }
-  lab_result(tabs,plots,paste0("Selected model: ",if(model=="main")"main effects (additive)"else "A × B interaction",". Type III tests with sum contrasts; both models use the same complete cases. ",if(direction=="none")"Subgroup analysis not requested."else if(approach=="pooled")"Subgroup simple effects use the selected model's residual variance. Under the additive model, contrasts are constrained to be equal across strata."else "Subgroup ANOVA fits a separate one-way model in each stratum with its own residual variance."," Multiplicity adjustment is applied separately across all displayed omnibus tests and all displayed pairwise contrasts. Pointwise confidence intervals are unadjusted. A significant result in one subgroup but not another does not establish interaction; use the nested model comparison."))
+  lab_result(tabs,plots,paste0("Selected model: ",if(model=="main")"main effects (additive)"else "A × B interaction",". Type III tests with sum contrasts; both models use the same complete cases. ",if(direction=="none")"Subgroup analysis not requested."else if(approach=="pooled")"Subgroup omnibus tests use the selected model residual variance."else "Subgroup ANOVA fits a separate one-way model in each stratum with its own residual variance."," Marginal pairwise comparisons use equal-weight estimated marginal means, with adjustment separately for each factor. Simple effects use the selected factorial model, with direction selected independently. Under an additive model, model-based simple contrasts are equal across strata. Multiplicity adjustment is applied separately across displayed subgroup omnibus tests and simple-effect pairwise contrasts. Pointwise confidence intervals are unadjusted. A significant result in one subgroup but not another does not establish interaction; use the nested model comparison."))
 }
 lab_matrix <- function(m) {m<-as.matrix(m);data.frame(Group=if(is.null(rownames(m)))seq_len(nrow(m))else rownames(m),as.data.frame.matrix(m),row.names=NULL,check.names=FALSE)}
 lab_count_table <- function(m,mode="row") {
@@ -187,6 +205,28 @@ lab_binary <- function(d,v,pos) {
   x<-lab_cat(d,v); lev<-unique(stats::na.omit(x));lab_require(length(lev)==2L && pos %in% lev,"Select a binary variable and its positive level.");ifelse(is.na(x),NA_integer_,as.integer(x==pos))
 }
 lab_binom_ci <- function(k,n,alpha) if(n>0) unname(stats::binom.test(k,n,conf.level=1-alpha)$conf.int) else c(NA_real_,NA_real_)
+lab_risk_teaching_plot <- function(n1,n2,p_ref,p_obs,alpha=.05) {
+  p <- seq(.01,.99,by=.005); q <- p_ref
+  z <- stats::qnorm(1-alpha/2)
+  rr <- p/q; or <- (p/(1-p))/(q/(1-q))
+  sr <- sqrt((1-p)/(n1*p)+(1-q)/(n2*q))
+  so <- sqrt(1/(n1*p*(1-p))+1/(n2*q*(1-q)))
+  dat <- rbind(data.frame(Risk=p,Measure="Risk ratio",Estimate=rr,Lower=rr*exp(-z*sr),Upper=rr*exp(z*sr)),
+               data.frame(Risk=p,Measure="Odds ratio",Estimate=or,Lower=or*exp(-z*so),Upper=or*exp(z*so)))
+  ggplot2::ggplot(dat,ggplot2::aes(Risk,Estimate,colour=Measure,fill=Measure))+
+    ggplot2::geom_hline(yintercept=1,linetype=2,colour="grey55")+
+    ggplot2::geom_ribbon(ggplot2::aes(ymin=Lower,ymax=Upper),alpha=.15,colour=NA)+
+    ggplot2::geom_line(linewidth=1)+
+    ggplot2::geom_vline(xintercept=p_obs,linetype=3,colour="grey45")+
+    ggplot2::geom_point(data=data.frame(Risk=rep(p_obs,2),Measure=c("Risk ratio","Odds ratio"),Estimate=c(p_obs/q,(p_obs/(1-p_obs))/(q/(1-q)))),size=3)+
+    ggplot2::scale_colour_manual(values=c("Risk ratio"="#477EA5","Odds ratio"="#C28A45"))+
+    ggplot2::scale_fill_manual(values=c("Risk ratio"="#477EA5","Odds ratio"="#C28A45"))+
+    ggplot2::scale_y_log10()+ggplot2::coord_cartesian(ylim=c(.001,1000))+
+    ggplot2::labs(x="Group A event risk",y="Effect estimate (log scale)",colour=NULL,fill=NULL,
+      subtitle=paste0("Group B risk = ",round(q,3)," | N A = ",n1," | N B = ",n2," | ",100*(1-alpha),"% approximate CI"))+
+    ggplot2::theme_minimal()+ggplot2::theme(legend.position="bottom")
+}
+
 lab_cat_analysis <- function(d,s,method) {
   if(method=="chi") {
     x<-lab_cat(d,s$group);y<-lab_cat(d,s$group2);lab_require(s$group!=s$group2,"Choose distinct variables.");ok<-!is.na(x)&!is.na(y);m<-table(x[ok],y[ok]);lab_require(all(dim(m)>=2L)&&all(rowSums(m)>0)&&all(colSums(m)>0),"At least two observed categories per variable are required.");f<-stats::chisq.test(m,correct=FALSE)

@@ -75,7 +75,7 @@ lab_reg_fitted_explanation <- function(meta,s,method,coef) {
 lab_reg_fitted_ui <- function(info) {
   if(is.null(info))return(NULL)
   d<-info$table
-  shiny::div(class="lab-fitted-model",shiny::h3("추정된 회귀모형 (Fitted regression model)"),lab_math_panel(info$tex,info$note),
+  shiny::div(class="lab-fitted-model",shiny::h3("추정된 회귀모형 (Fitted regression model)"),lab_math_panel(info$tex,info$note,show_note=TRUE),
     shiny::h3("공변량별 계수 해석"),shiny::div(class="lab-hyp-scroll",shiny::tags$table(class="lab-hyp-table",
       shiny::tags$thead(shiny::tags$tr(lapply(c("Term","Beta","모형 항","해석"),shiny::tags$th))),
       shiny::tags$tbody(lapply(seq_len(nrow(d)),function(i)shiny::tags$tr(shiny::tags$td(d$Term[i]),shiny::tags$td(lab_display_number(d$Beta[i])),shiny::tags$td(d$Model_term[i]),shiny::tags$td(d$Interpretation[i])))))))

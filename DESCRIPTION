@@ -1,7 +1,7 @@
 Package: BioStatLab
 Type: Package
 Title: Interactive Biostatistics Learning Laboratory
-Version: 0.7.1
+Version: 0.7.14
 Authors@R: person("BioStatLab", "Development Team", role = c("aut", "cre"), email = "maintainer@example.org")
 Description: Modular local Shiny applications for teaching biostatistics, with
     curated public clinical trial datasets, variable dictionaries, descriptive

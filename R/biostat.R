@@ -43,17 +43,17 @@ app_ui <- function() {
       shiny::tabPanel("Home",value="home",app_home()),
       shiny::tabPanel("데이터",value="data",mod_data_ui("data")),
       shiny::tabPanel("기술통계",value="descriptive",lab_lazy_slot("desc")),
-      shiny::tabPanel("Sample size & Power",value="power",lab_power_tabs()),
       shiny::tabPanel("t-test",value="ttest",lab_inference_tabs("tt",c("ttest","wilcoxon"))),
       shiny::tabPanel("ANOVA",value="anova",lab_inference_tabs("an",c("one_way","two_way","kruskal"))),
-      shiny::tabPanel("Categorical Analysis",value="categorical",lab_inference_tabs("cat",c("chi","risk","mcnemar","diagnostic"))),
+      shiny::tabPanel("Categorical Analysis",value="categorical",lab_inference_tabs("cat",c("risk","chi","mcnemar","diagnostic"))),
       shiny::tabPanel("Regression",value="regression",lab_reg_tabs("reg",lab_reg_methods[1:4])),
       shiny::tabPanel("Logistic Regression",value="logistic",lab_reg_tabs("logit",lab_reg_methods[5:6])),
       shiny::tabPanel("GLM",value="glm",lab_glm_tabs()),
       shiny::tabPanel("Survival Analysis",value="survival",lab_survival_tabs()),
       shiny::tabPanel("ANCOVA",value="ancova",lab_lazy_slot("adv_ancova")),
       shiny::tabPanel("Longitudinal Analysis",value="longitudinal",lab_adv_tabs("long",c("rm_anova","lmm","glmm","gee"))),
-      shiny::tabPanel("Missing Data & MI",value="missing",lab_adv_tabs("missing",c("missing","mi"))))))
+      shiny::tabPanel("Missing Data & MI",value="missing",lab_adv_tabs("missing",c("missing","mi"))),
+      shiny::tabPanel("Sample size & Power",value="power",lab_power_tabs()))))
 }
 
 app_server <- function(input,output,session) {
@@ -75,7 +75,7 @@ app_server <- function(input,output,session) {
 }
 
 biostat <- function(launch.browser=interactive(),host="127.0.0.1",port=NULL,...) {
-  app<-shiny::shinyApp(ui=app_ui(),server=app_server)
+  app<-lab_quiet_startup(shiny::shinyApp(ui=app_ui(),server=app_server))
   shiny::runApp(app,launch.browser=launch.browser,host=host,port=port,...)
 }
 

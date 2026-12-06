@@ -48,9 +48,12 @@ lab_teach_tests <- function(r,method,s) {
   if(method %in% c("ttest","one_way","two_way")){add("Normality",norm0,norm1,normY,normN);add("Variance",var0,var1,varY,varN)}
   if(method=="one_way"){means("ANOVA",idx=which(is.finite(t$ANOVA[["Pr(>F)"]])));means("Welch");pair("Posthoc",c("p_pooled_adjusted","p_Welch_adjusted"))}
   if(method=="two_way"){
-    d<-t$`Type III ANOVA`;h0<-c("요인 A의 균등 가중 평균 주효과가 없다.","요인 B의 균등 가중 평균 주효과가 없다.","A와 B의 상호작용이 없다.");h1<-c("요인 A의 주효과가 있다.","요인 B의 주효과가 있다.","A와 B의 상호작용이 있다.");add("Type III ANOVA",h0,h1,"해당 효과의 통계적 근거가 있습니다. 상호작용이 유의하면 단순효과를 함께 확인하세요.","해당 효과의 근거가 충분하지 않습니다.");add("Interaction model comparison","A × B 상호작용 계수가 모두 0이다.","적어도 하나의 상호작용 계수가 0이 아니다.","주효과 모형보다 상호작용 모형을 지지하는 근거가 있습니다.","상호작용 항의 추가 효과에 대한 근거가 충분하지 않습니다.");add("Subgroup ANOVA","해당 층에서 비교 요인의 모든 평균이 같다.","해당 층에서 적어도 한 평균이 다르다.","해당 층에서 평균 차이의 근거가 있습니다.","해당 층에서 평균 차이의 근거가 충분하지 않습니다.",cols="p_adjusted");pair("Simple effects","p_adjusted")
+    d<-t$`Type III ANOVA`;h0<-c("요인 A의 균등 가중 평균 주효과가 없다.","요인 B의 균등 가중 평균 주효과가 없다.","A와 B의 상호작용이 없다.");h1<-c("요인 A의 주효과가 있다.","요인 B의 주효과가 있다.","A와 B의 상호작용이 있다.");add("Type III ANOVA",h0,h1,"해당 효과의 통계적 근거가 있습니다. 상호작용이 유의하면 단순효과를 함께 확인하세요.","해당 효과의 근거가 충분하지 않습니다.",idx=which(is.finite(d$p_value)));pair("Posthoc - Factor A","p_adjusted");pair("Posthoc - Factor B","p_adjusted");add("Interaction model comparison","A × B 상호작용 계수가 모두 0이다.","적어도 하나의 상호작용 계수가 0이 아니다.","주효과 모형보다 상호작용 모형을 지지하는 근거가 있습니다.","상호작용 항의 추가 효과에 대한 근거가 충분하지 않습니다.");add("Subgroup ANOVA","해당 층에서 비교 요인의 모든 평균이 같다.","해당 층에서 적어도 한 평균이 다르다.","해당 층에서 평균 차이의 근거가 있습니다.","해당 층에서 평균 차이의 근거가 충분하지 않습니다.",cols="p_adjusted");pair("Simple effects","p_adjusted")
   }
-  if(method=="kruskal"){add("Test","모든 집단의 분포가 같다.","적어도 한 집단의 분포가 다르다.","집단 간 분포 차이의 근거가 있습니다.","분포 차이의 근거가 충분하지 않습니다.");pair("Dunn","p_adjusted",rank=TRUE)}
+  if(method=="kruskal"){add("Test","모든 집단의 분포가 같다.","적어도 한 집단의 분포가 다르다.","집단 간 분포 차이의 근거가 있습니다.","분포 차이의 근거가 충분하지 않습니다.");pair("Posthoc","p_adjusted",rank=TRUE)}
+  if(method=="glm_count"){
+    add("Overdispersion tests","Poisson 모형의 조건부 분산이 평균과 같다.",c("Poisson 모형의 적합성이 부족하다 (상측 검정).","조건부 분산이 평균보다 크다 (NB2 대안)."),c("Poisson 적합성 부족의 근거가 있습니다. 과산포 등 원인을 확인하세요.","NB2 형태의 과산포 근거가 있습니다."),"해당 검정에서 귀무가설을 기각할 근거가 충분하지 않습니다.")
+  }
   if(method=="chi")add("Test","두 범주형 변수가 독립이다.","두 범주형 변수가 연관된다.","두 변수의 연관성에 대한 근거가 있습니다.","연관성의 근거가 충분하지 않습니다.")
   if(method=="mcnemar")add("Test","p01 = p10 (주변 양성 비율이 같다).","p01 ≠ p10.","대응 측정 간 양성 비율 차이의 근거가 있습니다.","대응 측정 간 양성 비율 차이의 근거가 충분하지 않습니다.")
   if(method=="correlation")add("Correlation",c("Pearson ρ = 0","Spearman ρs = 0"),c("Pearson ρ ≠ 0","Spearman ρs ≠ 0"),c("선형 상관의 근거가 있습니다.","순위 상관의 근거가 있습니다."),"상관의 근거가 충분하지 않습니다.")
@@ -143,7 +146,7 @@ lab_teaching_enrich <- function(r,method,s) {
   t<-r$tables
   if(method=="ttest"&&identical(s$design,"independent")){p<-r$plots[["Rejection region"]];r$plots[["Rejection region"]]<-NULL;r$plots[["Welch rejection region"]]<-p;add("Student rejection region",t$Test$Statistic[1],t$Test$df[1],"t")}
   if(method=="one_way")add("Welch rejection region",t$Welch$Statistic[1],t$Welch$df[1],"f",t$Welch$df2[1])
-  if(method=="two_way"){d<-t$`Type III ANOVA`;for(i in seq_len(nrow(d)))add(paste("F rejection:",d$Term[i]),d$F[i],d$df[i],"f",d$df2[i]);q<-t$`Interaction model comparison`;add("Interaction comparison F rejection",q$F[1],q$df[1],"f",q$df2[1])}
+  if(method=="two_way"){d<-t$`Type III ANOVA`;for(i in which(is.finite(d$F)))add(paste("F rejection:",d$Term[i]),d$F[i],d$df[i],"f",d$df2[i]);q<-t$`Interaction model comparison`;add("Interaction comparison F rejection",q$F[1],q$df[1],"f",q$df2[1])}
   if(method=="correlation")add("Pearson rejection region",t$Correlation$Statistic[1],t$Correlation$df[1],"t")
   if(method %in% c("simple_logistic","multiple_logistic"))add("Overall rejection region",t$Fit$LR,t$Fit$df,"chi")
   if(method %in% c("simple_linear","multiple_linear","polynomial"))add("Overall rejection region",t$ANOVA$F[1],t$ANOVA$df[1],"f",t$ANOVA$df[2])
@@ -193,19 +196,19 @@ lab_teach_results_ui <- function(r,method,ns,include=NULL,exclude=character(),he
       td<-if(is.null(d))NULL else d[d$Test==key,,drop=FALSE]
       shiny::div(class="lab-result-section",shiny::h3(titles[k]),
         lab_hypotheses_ui(td),lab_assumption_table_ui(row),lab_interpretation_ui(td),
-        if(nrow(row)&&length(row$Note)&&nzchar(row$Note[1]))lab_hint(paste("검정 불가:",row$Note[1])),
+        if(nrow(row)&&length(row$Note)&&nzchar(row$Note[1]))lab_essential_note(paste("검정 불가:",row$Note[1])),
         lab_hint(notes[k]),if(length(ix))plot_ui(ix))
     })
     shiny::tagList(parts,if(length(setdiff(j,used)))plot_ui(setdiff(j,used)))
   }
   ord<-seq_along(r$tables)
-  if(method %in% c("ttest","one_way","two_way")){preferred<-if(method=="ttest")c("Summary","Normality","Variance","Test","Difference")else if(method=="one_way")c("Summary","Normality","Variance","ANOVA","Welch","Effect_size","Posthoc")else c("Summary","Normality","Variance","Type III ANOVA","Model fit","Interaction model comparison","Cell means","Subgroup ANOVA","Simple effects");ord<-unique(c(match(preferred,names(r$tables),nomatch=0L),ord));ord<-ord[ord>0]}
-  if(method %in% c("simple_linear","multiple_linear","polynomial","simple_logistic","multiple_logistic")||grepl("^glm_",method)){preferred<-c("Variable coding","Fit","Overall model test","Coefficients","ANOVA","Partial F tests","Likelihood ratio tests","Model comparison","Nested model tests","Count model comparison","Assumptions","Influence","Observation diagnostics","VIF","Prediction profile","Conditional predictions","Confusion matrix","Classification","ROC coordinates","Predictions","Calibration");ord<-unique(c(match(preferred,names(r$tables),nomatch=0L),ord));ord<-ord[ord>0]}
+  if(method %in% c("ttest","one_way","two_way")){preferred<-if(method=="ttest")c("Summary","Normality","Variance","Test","Difference")else if(method=="one_way")c("Summary","Normality","Variance","ANOVA","Welch","Effect_size","Posthoc")else c("Summary - Factor A","Summary - Factor B","Summary - A x B","Normality","Variance","Type III ANOVA","Model fit","Interaction model comparison","Cell means","Posthoc - Factor A","Posthoc - Factor B","Subgroup ANOVA","Simple effects");ord<-unique(c(match(preferred,names(r$tables),nomatch=0L),ord));ord<-ord[ord>0]}
+  if(method %in% c("simple_linear","multiple_linear","polynomial","simple_logistic","multiple_logistic")||grepl("^glm_",method)){preferred<-c("Variable coding","Fit","Overall model test","Coefficients","ANOVA","Partial F tests","Likelihood ratio tests","Model comparison","Nested model tests","Overdispersion diagnostics","Overdispersion tests","Count model comparison","Assumptions","Influence","Observation diagnostics","VIF","Prediction profile","Conditional predictions","Confusion matrix","Classification","ROC coordinates","Predictions","Calibration");ord<-unique(c(match(preferred,names(r$tables),nomatch=0L),ord));ord<-ord[ord>0]}
   if(linear){preferred<-c("Variable coding","Fit","Coefficients","ANOVA","Partial F tests","Model comparison","Nested model tests","Prediction profile","Conditional predictions","Assumptions","Influence","VIF");ord<-unique(c(match(preferred,names(r$tables),nomatch=0L),ord));ord<-ord[ord>0]}
   if(!is.null(include))ord<-ord[names(r$tables)[ord] %in% include]
   ord<-ord[!names(r$tables)[ord] %in% exclude]
   shiny::tagList(
-    if(header)shiny::tagList(lab_export_ui(ns,has_plots=length(r$plots)>0L),lab_hint(r$note),if(!is.null(r$alpha))lab_hint(paste0("실행 시 유의수준 α = ",r$alpha,". 판정은 실행 당시의 설정과 반올림 전 p값을 따릅니다."))),
+    if(header)shiny::tagList(lab_export_ui(ns,has_plots=length(r$plots)>0L),if(!is.null(r$alpha))lab_hint(paste0("실행 시 유의수준 α = ",r$alpha,". 판정은 실행 당시의 설정과 반올림 전 p값을 따릅니다."))),
     lapply(ord,function(i){k<-names(r$tables)[i];d<-if(is.null(r$teaching))NULL else r$teaching[r$teaching$Section==k,,drop=FALSE];j<-which(dest==k)
       shiny::tagList(
         if(linear&&k=="Assumptions"&&any(dest=="Residual analysis")){
@@ -217,6 +220,6 @@ lab_teach_results_ui <- function(r,method,ns,include=NULL,exclude=character(),he
         if(linear&&k=="Assumptions")assumption_ui(d,j)else shiny::tagList(
           lab_hypotheses_ui(d),DT::DTOutput(ns(paste0("tbl",i))),lab_interpretation_ui(d),
           if(k=="Coefficients")lab_reg_fitted_ui(r$extras$fitted_explanation),
-          if(length(r$teaching_notes[[k]]))lab_hint(r$teaching_notes[[k]]),if(length(j))plot_ui(j))))}),
+          if(length(r$teaching_notes[[k]]))lab_hint(r$teaching_notes[[k]]),if(length(j))plot_ui(j),if(method=="risk"&&k=="Effects")shiny::uiOutput(ns("risk_explorer")))))}),
     if(is.null(include)&&any(dest==""))shiny::tagList(shiny::h3("Additional graphs"),plot_ui(which(dest==""))))
 }

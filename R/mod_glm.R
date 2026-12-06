@@ -6,7 +6,7 @@ lab_glm_ui <- function(id,method){
       lab_hint(switch(method,glm_gaussian="연속형 결과변수: PBC의 albumin 또는 ACTG175의 cd420 등. Gaussian identity는 OLS와 같은 계수를 추정합니다.",glm_binomial="이분형 결과변수: ACTG175의 cens 또는 indo_rct의 pep. 사건 범주를 명시적으로 선택합니다. 기존 Logistic Regression 탭과 별도로 link를 비교할 수 있습니다.",glm_count="계수자료 예: medicaldata::polyps의 용종 수 또는 MASS::epil의 y. epil은 데이터 탭에서 period 한 범주만 선택하여 환자당 1행으로 제한하세요. 정수라는 조건만으로 계수형 자료가 되는 것은 아니므로 실제 사건 수를 선택하세요. 반복측정 GLM/GEE는 별도 개발 대상입니다.",glm_positive="양의 연속형 자료: PBC의 bili, copper 등. 0 또는 음수를 임의로 제거하지 않습니다.")),
       lab_row(sel("family","분포 (Family)",lab_glm_families(method)),sel("link","연결함수 (Link)",lab_glm_links(unname(lab_glm_families(method))[1])),sel("alpha","유의수준 α",c("0.01"=.01,"0.05"=.05,"0.10"=.10),selected=.05)),
       lab_row(sel("y",if(bin)"이분형 결과변수 Y"else "결과변수 Y"),sel("x","주 설명변수 X"),if(bin)sel("positive","사건 범주 (Y=1)"),sel("x_transform","X 변환 (연속형)",c("None"="none","Natural log"="log","Square root"="sqrt","Log(1+x)"="log1p"))),
-      shiny::div(class="lab-checkbox-panel",shiny::checkboxGroupInput(ns("covariates"),"추가 공변량 (복수 선택)",choices=NULL)),
+      shiny::div(class="lab-checkbox-panel lab-glm-covariates",shiny::checkboxGroupInput(ns("covariates"),"추가 공변량 (복수 선택)",choices=NULL,width="100%")),
       lab_row(sel("interaction","X와 상호작용할 추가 공변량",c("없음 (None)"="__none__"),selected="__none__",selectize=FALSE),if(count)sel("exposure","Offset: 양의 노출량 변수 (log)",c("없음 (동일 노출량 가정)"=""))),
       if(count)shiny::checkboxInput(ns("compare"),"Poisson / Quasi-Poisson / Negative Binomial 비교",TRUE),
       shiny::uiOutput(ns("references")),shiny::actionButton(ns("run"),"분석 실행"),shiny::textOutput(ns("status")),lab_hint("설정 변경 후 분석 실행을 누르세요. 데이터/필터 변경 시 결과를 초기화합니다. 완전 관측값만 분석하며 반복 관측을 독립 자료로 처리하지 않습니다.")),

@@ -69,7 +69,9 @@ lab_observe_active <- function(active,event,handler,ignoreInit=FALSE,priority=0)
     if(seen && identical(current,previous))return(invisible(NULL))
     first<-!seen;seen<<-TRUE;previous<<-current
     if(first && ignoreInit)return(invisible(NULL))
-    shiny::isolate(eval(act,env))
+    # Evaluate temporary selector values in a fresh scope, not in the
+    # module environment (where they can overwrite reactive functions).
+    shiny::isolate(eval(act,new.env(parent=env)))
   },priority=priority)
 }
 

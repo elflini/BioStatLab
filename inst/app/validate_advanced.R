@@ -33,3 +33,10 @@ for(m in c("startstop","frailty"))check(analyse_advanced(ag,m,list(ids="pidnum",
 stopifnot(inherits(try(analyse_advanced(rbind(long,long[1,]),"gee",list(ids="pidnum",y="y",time="visit",family="binomial",positive="1"),lt),silent=TRUE),"try-error"))
 for(m in names(BioStatLab:::lab_adv_titles))stopifnot(grepl('id="test-run"',as.character(BioStatLab:::lab_adv_ui("test",m)),fixed=TRUE))
 cat("BioStatLab 0.5.2 advanced analysis checks passed.\n")
+
+# car::summary.Anova.mlm returns an anova-class matrix.
+z <- matrix(c(.85,.90,.02,.04),2,dimnames=list(c("visit","group:visit"),c("Test statistic","p-value")))
+class(z) <- "anova"
+a <- BioStatLab:::lab_rm_sphericity_tables(list(sphericity.tests=z))$Sphericity
+stopifnot(identical(a$Term,c("visit","group:visit")),isTRUE(all.equal(a$W,c(.85,.90))),isTRUE(all.equal(a$p_value,c(.02,.04))))
+stopifnot(length(BioStatLab:::lab_rm_sphericity_tables(list(sphericity.tests=matrix(numeric(),0,2))))==0L)

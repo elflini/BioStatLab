@@ -46,8 +46,8 @@ lab_execute <- function(log, step, fun, args, kind="value", aliases=c(data="d",t
       before<-proc.time()[["elapsed"]]
       on.exit(message(sprintf("[BioStatLab] %s: %.3f s",step,proc.time()[["elapsed"]]-before)),add=TRUE)
     }
-    value<-do.call(fun,args)
-    if(draw){print(value);return(invisible(value))}
+    value<-lab_app_warnings(do.call(fun,args))
+    if(draw){lab_app_warnings(print(value));return(invisible(value))}
     return(value)
   }
   fun_name <- paste(deparse(substitute(fun)),collapse="")

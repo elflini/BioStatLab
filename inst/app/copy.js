@@ -18,3 +18,23 @@ document.addEventListener('click', function(event) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){show(true);},fallback);
   else fallback();
 });
+
+// Follow the main menu's real height when it wraps or the viewport changes.
+(function () {
+  function start() {
+    var nav = document.getElementById('main_tab');
+    if (!nav) return;
+    function measure() {
+      document.documentElement.style.setProperty('--lab-main-nav-height', Math.ceil(nav.getBoundingClientRect().height) + 'px');
+    }
+    measure();
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(measure);
+      observer.observe(nav);
+    }
+    window.addEventListener('resize', measure, {passive:true});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();

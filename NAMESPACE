@@ -18,3 +18,5 @@ export(power_trial)
 importFrom(stats,offset)
 
 export(analyse_advanced)
+
+export(bivariate_covariance)
